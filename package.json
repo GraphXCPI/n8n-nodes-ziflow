@@ -1,0 +1,70 @@
+{
+  "name": "n8n-nodes-ziflow",
+  "version": "1.0.0",
+  "description": "n8n node for ZiFlow API - proof management",
+  "license": "MIT",
+  "homepage": "https://github.com/GraphXCPI/n8n-nodes-ziflow#readme",
+  "keywords": [
+    "n8n-community-node-package",
+    "ziflow",
+    "proofing",
+    "proof",
+    "review"
+  ],
+  "author": {
+    "name": "Visual GraphX",
+    "email": "support@visualgraphx.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GraphXCPI/n8n-nodes-ziflow.git"
+  },
+  "scripts": {
+    "build": "npm run n8n-node:build",
+    "dev": "npx --yes @n8n/node-cli dev",
+    "clean": "rm -rf dist",
+    "lint": "npm run n8n-node:lint",
+    "lint:fix": "npm run n8n-node:lint -- --fix",
+    "verify:release": "npm run clean && npm run build && npm run lint && npm pack --dry-run",
+    "n8n-node:build": "npx --yes @n8n/node-cli build",
+    "n8n-node:lint": "npx --yes --package=@n8n/node-cli node scripts/run-n8n-node-lint.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": false,
+    "credentials": [
+      "dist/credentials/ZiFlowApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ZiFlow/ZiFlow.node.js",
+      "dist/nodes/ZiFlow/ZiFlowProofs.node.js",
+      "dist/nodes/ZiFlow/ZiFlowFolders.node.js",
+      "dist/nodes/ZiFlow/ZiFlowComments.node.js",
+      "dist/nodes/ZiFlow/ZiFlowPeople.node.js",
+      "dist/nodes/ZiFlow/ZiFlowTemplates.node.js",
+      "dist/nodes/ZiFlow/ZiFlowWebhooks.node.js",
+      "dist/nodes/ZiFlow/ZiFlowAdmin.node.js",
+      "dist/nodes/ZiFlow/ZiFlowApiRequest.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/GraphXCPI/n8n-nodes-ziflow/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
