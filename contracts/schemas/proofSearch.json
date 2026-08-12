@@ -1,0 +1,236 @@
+{
+  "SearchBody": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "proof name"
+        }
+      },
+      "owner": {
+        "type": "array",
+        "items": {
+          "$ref": "#/SearchMember"
+        }
+      },
+      "reviewer": {
+        "type": "array",
+        "items": {
+          "$ref": "#/SearchMember"
+        }
+      },
+      "proof_status": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "late",
+          "enum": [
+            "in_progress",
+            "any_decision",
+            "late",
+            "failed",
+            "changes_required",
+            "approved",
+            "approved_with_changes",
+            "not_relevant"
+          ]
+        }
+      },
+      "next_deadline": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "description": "Date and time in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+          "example": "2018-06-07T09:24:43.919Z"
+        }
+      },
+      "locked": {
+        "type": "array",
+        "items": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "archived": {
+        "type": "array",
+        "items": {
+          "type": "boolean",
+          "example": true
+        }
+      },
+      "folder": {
+        "type": "array",
+        "description": "Providing null in folder ID field will search for proofs that are not in any folder.",
+        "items": {
+          "$ref": "#/SearchFolder"
+        }
+      },
+      "custom_properties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/SearchProofProperties"
+        }
+      },
+      "pass_through_value": {
+        "type": "array",
+        "description": "Searching for null, \"\" or \" \" will return the same results containing all those values.",
+        "example": [
+          "some value",
+          "another value"
+        ],
+        "items": {
+          "type": "string",
+          "example": "some value"
+        }
+      },
+      "proof_id": {
+        "type": "array",
+        "description": "An array that can be used to search for multiple proofs by their IDs. Limit proof IDs in array = 100.",
+        "example": [
+          "f0a9bb5a-a65f-4673-8449-b7162308b3a1",
+          "becd5394-ade4-42f3-872c-56f58cd891c7"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "fields": {
+        "type": "string",
+        "description": "Optional field - if provided, search response body will contain only specified fields in proof objects matching provided search conditions, so that you can filter proofs and only get specific fields from them. For example, \"folder.*\", will return whole folder object; \"stages.name\" will return stages' names.",
+        "example": "id,name,folder.*,stages.name"
+      },
+      "stages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/SearchStages"
+        }
+      },
+      "integration_properties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "application item ID",
+              "example": "ASANA_WORKSPACE_ID"
+            },
+            "value": {
+              "type": "string",
+              "description": "some text value",
+              "example": "some text value"
+            }
+          }
+        }
+      }
+    }
+  },
+  "SearchMember": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "User ID",
+        "example": "42f9fc7-dg68-48ef-aq22-e1146tg292e8"
+      },
+      "email": {
+        "type": "string",
+        "description": "User's email",
+        "example": "name@domain.com"
+      }
+    }
+  },
+  "SearchProofProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Property ID",
+        "example": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+      },
+      "value": {
+        "type": "string",
+        "description": "Value for single-line, multiline, number, and date property types",
+        "example": "some text value"
+      },
+      "value_user": {
+        "type": "object",
+        "properties": {},
+        "description": "User email",
+        "example": "user.name@domain.com"
+      },
+      "value_enum": {
+        "type": "string",
+        "description": "Option ID",
+        "example": "42f9fc7-dg68-48ef-aq22-e1146tg292e8"
+      }
+    }
+  },
+  "SearchFolder": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Folder ID",
+        "example": "d446679-7beb-4883-86a8-5da8db72980b"
+      },
+      "include_subfolders": {
+        "type": "boolean",
+        "description": "Optional field. If true, subfolders will be included in search operation.",
+        "example": true,
+        "default": false
+      }
+    }
+  },
+  "SearchStages": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "Search by stage status.",
+        "example": "approved",
+        "enum": [
+          "changes_required",
+          "approved_with_changes",
+          "approved",
+          "not_relevant",
+          "in_progress",
+          "completed"
+        ]
+      },
+      "reviewers": {
+        "type": "array",
+        "description": "Search by reviewer and his decision status",
+        "items": {
+          "$ref": "#/SearchStagesReviewers"
+        }
+      }
+    }
+  },
+  "SearchStagesReviewers": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string",
+        "description": "Reviewer email",
+        "example": "user.name@domain.com"
+      },
+      "decision_status": {
+        "type": "string",
+        "description": "Search by stage reviewer decision status.",
+        "example": "in_progress",
+        "enum": [
+          "changes_required",
+          "approved_with_changes",
+          "approved",
+          "not_relevant",
+          "in_progress",
+          "completed"
+        ]
+      }
+    },
+    "description": "Search by stage reviewer and his decision status"
+  }
+}

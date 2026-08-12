@@ -1,0 +1,617 @@
+{
+  "User": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "ec2b4aee-42b6-42f8-92cd-264d1c9d4d0c"
+      },
+      "first_name": {
+        "type": "string",
+        "example": "User"
+      },
+      "last_name": {
+        "type": "string",
+        "example": "Name"
+      },
+      "account_owner": {
+        "type": "boolean",
+        "example": false
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "manager",
+          "enum": [
+            "admin",
+            "manager",
+            "billing",
+            "user",
+            "lite_user"
+          ]
+        }
+      },
+      "phone": {
+        "type": "string",
+        "example": 4412345678911
+      },
+      "timezone": {
+        "$ref": "#/Timezone"
+      },
+      "company": {
+        "type": "string",
+        "example": "Awesome Company"
+      },
+      "verified": {
+        "type": "boolean",
+        "example": true
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "group": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "67aab501-7d6d-4b31-9bec-398fd61ec0a3"
+        }
+      },
+      "accounts": {
+        "type": "array",
+        "example": [
+          {
+            "id": "12453335-4f79-40de-9322-6213e1aea197",
+            "name": "Company 1",
+            "primary": true
+          },
+          {
+            "id": "58373335-4f79-40de-9322-6213e1aea197",
+            "name": "Company 2",
+            "primary": false
+          }
+        ],
+        "items": {
+          "$ref": "#/UsersAccounts"
+        }
+      },
+      "api_key": {
+        "type": "string",
+        "description": "Has value only for Admin",
+        "example": "pl02patqv8t82q3h5tmup4dogdohvstes"
+      },
+      "proofing_defaults": {
+        "$ref": "#/ProofingDefaults"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh_cn",
+          "de",
+          "fr",
+          "ja",
+          "pt_br",
+          "es"
+        ],
+        "description": "Default value is pulled from account settings",
+        "example": "en"
+      },
+      "2_fa_enabled": {
+        "type": "boolean",
+        "description": "Returned only for admins and managers. For all other users returned null",
+        "example": true
+      }
+    }
+  },
+  "UsersAccounts": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Tenant id",
+        "example": "72584635-4f79-40de-9322-6213e1aea197"
+      },
+      "name": {
+        "type": "string",
+        "description": "Company name",
+        "example": "Company"
+      },
+      "primary": {
+        "type": "boolean",
+        "description": "Defines if this is user's primary account",
+        "example": true
+      }
+    }
+  },
+  "UsersList": {
+    "type": "object",
+    "properties": {
+      "users": {
+        "type": "array",
+        "items": {
+          "$ref": "#/User"
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "PostUser": {
+    "required": [
+      "email"
+    ],
+    "type": "object",
+    "properties": {
+      "first_name": {
+        "type": "string",
+        "example": "User"
+      },
+      "last_name": {
+        "type": "string",
+        "example": "Name"
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "manager",
+          "default": "user",
+          "enum": [
+            "admin",
+            "manager",
+            "billing",
+            "user",
+            "lite_user"
+          ]
+        }
+      },
+      "phone": {
+        "type": "string",
+        "example": "4412345678911"
+      },
+      "timezone": {
+        "$ref": "#/Timezone"
+      },
+      "company": {
+        "type": "string",
+        "example": "Company name",
+        "default": "tenant company name"
+      },
+      "verified": {
+        "type": "boolean",
+        "description": "If true, \"password\" field is required and API key will be generated automatically (visible only to Admins).",
+        "example": true,
+        "default": false
+      },
+      "group": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "67aab501-7d6d-4b31-9bec-398fd61ec0a3"
+        }
+      },
+      "password": {
+        "type": "string",
+        "description": "Must be provided if verified=true. Must be at least 8 characters, 1 number and 1 capital letter. Password change may be required from user dependent on Account Settings.",
+        "example": "UserPassword123"
+      },
+      "proofing_defaults": {
+        "$ref": "#/ProofingDefaults"
+      },
+      "language": {
+        "type": "string",
+        "description": "Can be changed to: en, zh_cn, de, fr, ja, pt_br, es",
+        "example": "en",
+        "default": "tenant language"
+      }
+    }
+  },
+  "PutUser": {
+    "type": "object",
+    "properties": {
+      "first_name": {
+        "type": "string",
+        "example": "User"
+      },
+      "last_name": {
+        "type": "string",
+        "example": "Name"
+      },
+      "roles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "manager",
+          "default": "user",
+          "enum": [
+            "admin",
+            "manager",
+            "billing",
+            "user",
+            "lite_user"
+          ]
+        }
+      },
+      "phone": {
+        "type": "string",
+        "example": 4412345678911
+      },
+      "timezone": {
+        "$ref": "#/Timezone"
+      },
+      "company": {
+        "type": "string",
+        "example": "Company name",
+        "default": "tenant company name"
+      },
+      "verified": {
+        "type": "boolean",
+        "description": "Can only be changed from false to true",
+        "example": true,
+        "default": false
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "group": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "67aab501-7d6d-4b31-9bec-398fd61ec0a3"
+        }
+      },
+      "password": {
+        "type": "string",
+        "description": "Must be provided if \"verified\" changes to true. Must be at least 8 characters, 1 number and 1 capital letter. Password change may be required from user dependent on Account Settings.",
+        "example": "UserPassword123"
+      },
+      "proofing_defaults": {
+        "$ref": "#/ProofingDefaults"
+      },
+      "language": {
+        "type": "string",
+        "description": "Can be changed to: en, zh_cn, de, fr, ja, pt_br, es",
+        "example": "en",
+        "default": "tenant language"
+      }
+    }
+  },
+  "Users": {
+    "type": "array",
+    "items": {
+      "$ref": "#/User"
+    }
+  },
+  "Contact": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "ec2b4aee-42b6-42f8-92cd-264d1c9d4d0c"
+      },
+      "type": {
+        "type": "string",
+        "description": "user or guest",
+        "readOnly": true,
+        "example": "user"
+      },
+      "first_name": {
+        "type": "string",
+        "description": "For contact type 'guest' null value is also allowed",
+        "readOnly": true,
+        "example": "User"
+      },
+      "last_name": {
+        "type": "string",
+        "description": "For contact type 'guest' null value is also allowed",
+        "readOnly": true,
+        "example": "Name"
+      },
+      "email": {
+        "type": "string",
+        "readOnly": true,
+        "example": "name@domain.com"
+      },
+      "roles": {
+        "type": "array",
+        "description": "For contact 'guest' value is always null",
+        "readOnly": true,
+        "items": {
+          "type": "string",
+          "example": "manager",
+          "enum": [
+            "admin",
+            "manager",
+            "billing",
+            "user"
+          ]
+        }
+      },
+      "phone": {
+        "type": "string",
+        "readOnly": true,
+        "example": 4412345678911
+      },
+      "company": {
+        "type": "string",
+        "description": "Company name",
+        "readOnly": true,
+        "example": "ABC Inc"
+      },
+      "tenant": {
+        "$ref": "#/Tenant"
+      },
+      "verified": {
+        "type": "boolean",
+        "description": "For guest always false",
+        "readOnly": true
+      },
+      "blocked": {
+        "type": "boolean",
+        "readOnly": true,
+        "example": false
+      },
+      "timezone": {
+        "type": "string",
+        "readOnly": true,
+        "example": "Europe/London"
+      },
+      "proofing_defaults": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          },
+          "comment": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          },
+          "decision": {
+            "type": "boolean",
+            "example": true,
+            "default": false
+          },
+          "share": {
+            "type": "boolean",
+            "example": true,
+            "default": false
+          },
+          "manage": {
+            "type": "boolean",
+            "example": true,
+            "default": false
+          },
+          "notification": {
+            "$ref": "#/Notification"
+          }
+        }
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh_cn",
+          "de",
+          "fr",
+          "ja",
+          "pt_br",
+          "es"
+        ],
+        "description": "Default value is pulled from account settings",
+        "example": "en"
+      }
+    }
+  },
+  "ProofingDefaults": {
+    "type": "object",
+    "properties": {
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "notification": {
+        "$ref": "#/Notification"
+      }
+    }
+  },
+  "PostGuest": {
+    "required": [
+      "email"
+    ],
+    "type": "object",
+    "properties": {
+      "first_name": {
+        "type": "string",
+        "example": "User"
+      },
+      "last_name": {
+        "type": "string",
+        "example": "Name"
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "phone": {
+        "type": "string",
+        "example": "4412345678911"
+      },
+      "company": {
+        "type": "string",
+        "example": "ABC Inc"
+      },
+      "timezone": {
+        "$ref": "#/Timezone"
+      },
+      "proofing_defaults": {
+        "$ref": "#/ProofingDefaults"
+      },
+      "group": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "67aab501-7d6d-4b31-9bec-398fd61ec0a3"
+        }
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "zh_cn",
+          "de",
+          "fr",
+          "ja",
+          "pt_br",
+          "es"
+        ],
+        "description": "Default value is pulled from account settings",
+        "example": "en"
+      }
+    }
+  },
+  "PutGuest": {
+    "type": "object",
+    "properties": {
+      "first_name": {
+        "type": "string",
+        "example": "Guest"
+      },
+      "last_name": {
+        "type": "string",
+        "example": "Name"
+      },
+      "phone": {
+        "type": "string",
+        "example": "4412345678911"
+      },
+      "company": {
+        "type": "string",
+        "example": "ABC Inc"
+      },
+      "timezone": {
+        "$ref": "#/Timezone"
+      },
+      "proofing_defaults": {
+        "$ref": "#/ProofingDefaults"
+      },
+      "group": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "67aab501-7d6d-4b31-9bec-398fd61ec0a3"
+        }
+      },
+      "language": {
+        "type": "string",
+        "description": "Can be changed to: en, zh_cn, de, fr, ja, pt_br, es",
+        "example": "en",
+        "default": "tenant language"
+      }
+    }
+  },
+  "Contacts": {
+    "type": "object",
+    "properties": {
+      "contacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Contact"
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "Tenant": {
+    "type": "object",
+    "properties": {
+      "tenant_id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "ab6d3631-b96b-49da-92c4-6b0af7fc1b48"
+      },
+      "subdomain": {
+        "type": "string",
+        "readOnly": true,
+        "example": "your-subdomain"
+      },
+      "company_name": {
+        "type": "string",
+        "readOnly": true,
+        "example": "Awesome Company"
+      }
+    }
+  },
+  "Notification": {
+    "type": "string",
+    "description": "Default notification \"hourly_digest\" applies only to new users/guests. Other contacts retain their notification settings as default, unless defined otherwise. Default notification can be changed by Admin in account settings.",
+    "example": "decisions",
+    "default": "hourly_digest",
+    "enum": [
+      "all_activity",
+      "replies_to_my_comments",
+      "decisions",
+      "final_decision",
+      "hourly_digest",
+      "daily_digest",
+      "disabled"
+    ]
+  },
+  "Timezone": {
+    "type": "string",
+    "example": "Europe/London",
+    "default": "Time zone of the account owner",
+    "description": "Valid time zone identifiers from IANA Time Zone Database"
+  }
+}

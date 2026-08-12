@@ -42,8 +42,8 @@ jobs:
       - name: Verify release package
         run: npm run verify:release
 
-      - name: Audit dependencies
-        run: npm audit
+      - name: Audit published runtime tree
+        run: npm audit --omit=dev --omit=peer
 
       - name: Publish to npm
         env:

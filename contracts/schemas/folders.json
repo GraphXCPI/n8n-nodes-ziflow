@@ -1,0 +1,188 @@
+{
+  "Folder": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "1f1782e1-9c2b-428f-b39c-faab8f4efff4"
+      },
+      "name": {
+        "type": "string",
+        "example": "folder name"
+      },
+      "parent_folder_id": {
+        "type": "string",
+        "nullable": true,
+        "example": "095c96c5-d582-4f64-8038-95b520e02a98"
+      },
+      "private": {
+        "type": "boolean",
+        "example": true
+      },
+      "owner": {
+        "$ref": "./people.json#/Contact"
+      },
+      "archived": {
+        "type": "boolean",
+        "description": "Field defines if folder is archived or not.",
+        "example": true
+      },
+      "folder_path": {
+        "type": "array",
+        "description": "Returns IDs of folders from top folder to the subfolder.",
+        "nullable": true,
+        "example": [
+          "63287582-5228-4b72-b2e2-87759e653ecd",
+          "095c96c5-d582-4f64-8038-95b520e02a98"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "folder_link": {
+        "type": "string",
+        "example": "https://subdomain.ziflow.io/proof/folder/123456789",
+        "description": "Folder shareable link"
+      }
+    },
+    "nullable": true
+  },
+  "RootFolder": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "1f1782e1-9c2b-428f-b39c-faab8f4efff4"
+      },
+      "name": {
+        "type": "string",
+        "example": "folder name"
+      },
+      "parent_folder_id": {
+        "type": "string",
+        "example": "095c96c5-d582-4f64-8038-95b520e02a98"
+      },
+      "private": {
+        "type": "boolean",
+        "example": true
+      },
+      "owner": {
+        "$ref": "./people.json#/Contact"
+      },
+      "archived": {
+        "type": "boolean",
+        "description": "Field defines if folder is archived or not.",
+        "example": true
+      },
+      "folder_path": {
+        "type": "object",
+        "example": null
+      },
+      "folder_link": {
+        "type": "string",
+        "example": "https://subdomain.ziflow.io/proof/folder/123456789",
+        "description": "Folder shareable link"
+      }
+    },
+    "nullable": true
+  },
+  "PostFolder": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "folder name"
+      },
+      "parent_folder_id": {
+        "type": "string",
+        "nullable": true,
+        "example": "095c96c5-d582-4f64-8038-95b520e02a98"
+      },
+      "private": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "archived": {
+        "type": "boolean",
+        "description": "Field defines if folder will be archived or not. Setting \"false\" on subfolder will unarchive all subfolders and parent folders.",
+        "example": true
+      }
+    }
+  },
+  "DeleteFolder": {
+    "type": "object",
+    "properties": {
+      "delete_proofs": {
+        "type": "boolean",
+        "description": " * true - request will delete folder, its sub-folders and proofs inside. If user does not have permission to delete specific folder, it will be moved to the root folder. \n * false - request will delete only folder and its sub-folders.",
+        "example": true,
+        "default": false
+      }
+    }
+  },
+  "PutFolder": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "folder name"
+      },
+      "parent_folder_id": {
+        "type": "string",
+        "nullable": true,
+        "example": "095c96c5-d582-4f64-8038-95b520e02a98"
+      },
+      "private": {
+        "type": "boolean",
+        "example": true
+      },
+      "archived": {
+        "type": "boolean",
+        "description": "Field defines if folder will be archived or not. Setting \"false\" on subfolder will unarchive all subfolders and parent folders.",
+        "example": true
+      }
+    }
+  },
+  "GetShareFolder": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://subdomain.ziflow.io/proof/folder/123456789",
+        "description": "Folder shareable link"
+      },
+      "type": {
+        "$ref": "#/SharingEnum"
+      }
+    }
+  },
+  "PutShareFolder": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "$ref": "#/SharingEnum"
+      }
+    }
+  },
+  "SharingEnum": {
+    "type": "string",
+    "description": "Specifies folder's type",
+    "default": "RESTRICTED",
+    "enum": [
+      "PUBLIC",
+      "RESTRICTED",
+      "DISABLED"
+    ]
+  },
+  "GetFolderUrl": {
+    "type": "object",
+    "properties": {
+      "folder_url": {
+        "type": "string",
+        "example": "https://subdomain.ziflow.io/proof/folder/uaegth0esj5ikkotv4ku3qrpv308j",
+        "description": "Folder url"
+      }
+    }
+  }
+}

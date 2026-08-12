@@ -1,0 +1,69 @@
+{
+  "ReviewerId": {
+    "type": "string",
+    "description": "Reviewer ID obtained from proof.stages[].members[].id field",
+    "example": "ec2b4aee-42b6-42f8-92cd-264d1c9d4d0c"
+  },
+  "ReviewersStatus": {
+    "required": [
+      "completed",
+      "decision"
+    ],
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "#/ReviewerId"
+      },
+      "decision": {
+        "type": "string",
+        "example": "changes_required",
+        "enum": [
+          "pending",
+          "changes_required",
+          "approved_with_changes",
+          "approved",
+          "not_relevant"
+        ]
+      },
+      "completed": {
+        "type": "boolean",
+        "example": true
+      },
+      "decision_checklist": {
+        "$ref": "./decisionChecklist.json#/DecisionChecklistOptionsReviewersStatus"
+      }
+    },
+    "description": ""
+  },
+  "PutReviewer": {
+    "type": "object",
+    "properties": {
+      "comment": {
+        "type": "boolean",
+        "description": "Comment permission is updated only on the stage defined by stage_id provided in the request url path parameter.",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "description": "Decision permission is updated only on the stage defined by stage_id provided in the request url path parameter.",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "description": "Manage permission is updated on all stages reviewer is on.",
+        "example": false,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Share permission is updated on all stages reviewer is on.",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      }
+    }
+  }
+}

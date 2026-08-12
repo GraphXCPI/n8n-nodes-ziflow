@@ -2,7 +2,6 @@
 
 # Dependencies
 node_modules/
-package-lock.json
 
 # Build outputs
 dist/
@@ -41,4 +40,3 @@ coverage/
 
 # n8n specific
 .n8n/
-

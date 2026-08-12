@@ -1,0 +1,73 @@
+{
+  "Label": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "13fe76c9-3fb4-7346-a511-b8dd5b5e7fbe"
+      },
+      "label": {
+        "type": "string",
+        "example": "To do"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "order": {
+        "type": "integer",
+        "example": 0
+      }
+    }
+  },
+  "LabelsList": {
+    "type": "array",
+    "example": [
+      {
+        "id": "13fe76c9-3fb4-7346-a511-b8dd5b5e7fbe",
+        "label": "To do",
+        "active": true,
+        "order": "0"
+      },
+      {
+        "id": "785676c9-3fb4-7346-a511-b8dd5b5f5ghy",
+        "label": "STET",
+        "active": false,
+        "order": "1"
+      },
+      {
+        "id": "34gfd76c9-3fb4-7346-a511-b8dd5b5eghsd",
+        "label": "sp",
+        "active": true,
+        "order": "2"
+      }
+    ],
+    "items": {
+      "$ref": "#/Label"
+    }
+  },
+  "PostLabel": {
+    "required": [
+      "label"
+    ],
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "description": "Label name",
+        "example": "new label"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "order": {
+        "type": "integer",
+        "description": "The order in which the label is displayed.",
+        "example": 0
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Community node package for integrating n8n with the ZiFlow proof-management API.
 
-This repository ships the legacy compatibility ZiFlow node, split ZiFlow domain nodes, one credential type, compiled runtime files under `dist/`, and documentation for the live workflow compatibility contract.
+This repository ships the legacy compatibility ZiFlow node, split ZiFlow domain nodes, one credential type, compiled runtime files under `dist/`, and documentation for the live workflow compatibility contract. The split nodes map all 104 operations in the current official ZiFlow OpenAPI contract.
 
 [Install](#install) | [Credentials](#credentials) | [Node Layout](#node-layout) | [Repository Structure](#repository-structure) | [Build Semantics](#build-semantics) | [Compatibility Contract](#compatibility-contract) | [API Mapping](#api-mapping) | [Validation](#validation)
 
@@ -56,6 +56,13 @@ Existing workflows continue to use the original `ZiFlow` node (`n8n-nodes-ziflow
 | `ZiFlow Webhooks` | Webhook subscriptions |
 | `ZiFlow Admin` | Custom properties, decision settings, integrations, intake forms |
 | `ZiFlow API Request` | Authenticated escape hatch for any ZiFlow path |
+
+Each split domain node offers two input styles:
+
+- **Native Fields** is the default. The selected operation shows its documented path fields, query filters, and nested request-body fields directly in n8n.
+- **Advanced JSON** exposes the full path, query, or body object when a workflow needs a dynamic payload or a newly introduced API value.
+
+Saved split-node workflows that already contain `pathParametersJson`, `queryParametersJson`, or `bodyJson` continue to execute in compatibility mode without requiring a workflow edit.
 
 ## Repository Structure
 
@@ -207,7 +214,10 @@ The legacy node still exposes its existing broad resource and operation values f
 Minimum local validation:
 
 ```bash
-npm run build
+npm test
+npm run lint
+npm audit --omit=dev --omit=peer
+npm pack --dry-run
 ```
 
 Minimum live validation after deployment:

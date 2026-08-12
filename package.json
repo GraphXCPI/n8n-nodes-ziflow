@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-ziflow",
-  "version": "1.0.0",
-  "description": "n8n node for ZiFlow API - proof management",
+  "version": "1.1.0",
+  "description": "Complete ZiFlow API community nodes with native fields and advanced JSON input",
   "license": "MIT",
   "homepage": "https://github.com/GraphXCPI/n8n-nodes-ziflow#readme",
   "keywords": [
@@ -25,7 +25,9 @@
     "clean": "rm -rf dist",
     "lint": "npm run n8n-node:lint",
     "lint:fix": "npm run n8n-node:lint -- --fix",
-    "verify:release": "npm run clean && npm run build && npm run lint && npm pack --dry-run",
+    "contract:generate": "node scripts/generate-api-contract.js",
+    "test": "npm run build && node scripts/verify-api-contract.js && node scripts/test-domain-node.js",
+    "verify:release": "npm run clean && npm run test && npm run lint && npm audit --omit=dev --omit=peer && npm pack --dry-run",
     "n8n-node:build": "npx --yes @n8n/node-cli build",
     "n8n-node:lint": "npx --yes --package=@n8n/node-cli node scripts/run-n8n-node-lint.js",
     "prepublishOnly": "npm run build"
@@ -54,11 +56,17 @@
   "devDependencies": {
     "@n8n/node-cli": "*",
     "eslint": "9.32.0",
+    "n8n-workflow": "2.16.0",
     "prettier": "3.6.2",
     "typescript": "5.9.2"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "peerDependenciesMeta": {
+    "n8n-workflow": {
+      "optional": true
+    }
   },
   "bugs": {
     "url": "https://github.com/GraphXCPI/n8n-nodes-ziflow/issues"

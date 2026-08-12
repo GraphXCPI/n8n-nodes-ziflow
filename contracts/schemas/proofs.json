@@ -1,0 +1,1957 @@
+{
+  "ProofSecurity": {
+    "type": "string",
+    "description": "Field describes proof access control settings. If not provided settings are pulled from account settings(on Standard, Pro and Enterprise editions). Value 'users_and_guests_authentication_required' is available only on Enterprise edition. Field overrides 'secure_proofing' and 'require_sign_in' fields.",
+    "example": "users_and_guests_no_authentication",
+    "enum": [
+      "users_and_guests_no_authentication",
+      "users_and_guests_authentication_required",
+      "users_only_no_authentication",
+      "users_authentication_required"
+    ]
+  },
+  "ProofUrl": {
+    "type": "object",
+    "properties": {
+      "proof_url": {
+        "type": "string",
+        "example": "https://yourdomain.ziflow.io/proof/123456asdf"
+      }
+    }
+  },
+  "PostProofCustomProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Property Group ID",
+        "example": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+      },
+      "name": {
+        "type": "string",
+        "description": "Property Group name",
+        "example": "Property group"
+      },
+      "properties": {
+        "type": "array",
+        "description": "List of properties in the group",
+        "items": {
+          "$ref": "#/PostProofProperties"
+        }
+      }
+    }
+  },
+  "ProofList": {
+    "type": "object",
+    "properties": {
+      "proofs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Proof"
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "ProofFieldsReadOnly": {
+    "type": "object",
+    "properties": {
+      "owner": {
+        "$ref": "./people.json#/Contact"
+      },
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Proof creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-06-12T21:05:26.256Z"
+      },
+      "version": {
+        "type": "number",
+        "description": "If \"minor_version\": true, field returns double value X.y, where X is last major version and y is number of minor version, i.e. 0.1, 2.3, 1.1",
+        "readOnly": true,
+        "example": "2"
+      },
+      "versions": {
+        "$ref": "#/Versions"
+      },
+      "source_files": {
+        "$ref": "#/SourceFiles"
+      },
+      "status": {
+        "type": "string",
+        "description": "The overall status of the proof. If the proof does not contain any decision-making reviewers in any stage, it will automatically set to \"completed\".",
+        "readOnly": true,
+        "example": "in_progress",
+        "enum": [
+          "uploading",
+          "in_progress",
+          "completed",
+          "failed",
+          "view_only"
+        ]
+      },
+      "progress": {
+        "$ref": "#/Progress"
+      },
+      "decision_status": {
+        "type": "string",
+        "description": "The overall proof status calculated from all the stages. If proof does not contain any decision-making reviewers in any stage, it will automatically set to \"not_relevant\"",
+        "readOnly": true,
+        "example": "approved",
+        "enum": [
+          "changes_required",
+          "approved_with_changes",
+          "approved",
+          "not_relevant",
+          "in_progress"
+        ]
+      },
+      "decision_status_label": {
+        "type": "string",
+        "description": "Pro and Enterprise editions only. When custom decision labels are set for tenant, their value will be returned in this field.",
+        "nullable": true,
+        "example": "Approved and verified",
+        "default": null
+      },
+      "public_link": {
+        "type": "string",
+        "description": "Public link to view the proof",
+        "nullable": true,
+        "readOnly": true,
+        "example": "https://subdomain.ziflow.io/proof/123456789"
+      },
+      "download_link": {
+        "type": "string",
+        "description": "null or URL to download the source file(s). URL is valid for 1h from generation time, which can be found in query parameter `X-Amz-Date` provided in UTC timezone. On Enterprise edition it's possible to set expiration time in web application under Proofing Settings - Other settings.",
+        "example": "https://storage.com/Proofs/123456/123456789/ProofName.extension"
+      },
+      "folder": {
+        "$ref": "./folders.json#/Folder"
+      },
+      "thumbnail_link": {
+        "type": "string",
+        "description": "URL to proof's thumbnail. Generated once proof is successfully processed. For failed proofs value is null",
+        "example": "https://proofs.s3.amazonaws.com/Assets/proof-assets/thumbnail.png?width=80&height=80"
+      },
+      "image_link": {
+        "type": "string",
+        "description": "URL to proof's image. Generated once proof is successfully processed. For failed proofs value is null",
+        "example": "https://proofs.s3.amazonaws.com/Assets/proof-assets/image.png"
+      },
+      "proof_number": {
+        "type": "string",
+        "example": "PRF-123",
+        "nullable": true,
+        "description": "Proof number"
+      }
+    }
+  },
+  "ProofUpdateOnlyFields": {
+    "type": "object",
+    "properties": {
+      "owner_email": {
+        "type": "string",
+        "description": "You can provide an email of a user who you want to be the proof owner",
+        "example": "name@domain.com"
+      },
+      "folder_id": {
+        "type": "string",
+        "description": "Folder ID may be required if set in Account proof settings - available only for admins on Standard, Pro and Enterprise editions.",
+        "example": "1f1782e1-9c2b-428f-b39c-faab8f4efff4"
+      },
+      "version_previous_id": {
+        "type": "string",
+        "example": "14f19fba-6fea-4df6-b0d4-59d4827a4ac5",
+        "description": "If provided, it will make this proof a new version of the provided proof with given ID. This does require edit/manage permissions on the proof"
+      }
+    }
+  },
+  "ProofEditableFields": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Proof Name",
+        "default": "First source’s name"
+      },
+      "locked": {
+        "type": "boolean",
+        "example": false,
+        "default": false
+      },
+      "archived": {
+        "type": "boolean",
+        "example": false,
+        "default": false
+      },
+      "lock_on_decisions": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "allow_source_download": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "minor_version": {
+        "type": "boolean",
+        "description": "Available on Pro and Enterprise editions only. If true, \"version\" fields will be returned as X.y where X is last major version and y is number of minor version, i.e. 0.1, 2.3, 1.1",
+        "example": true,
+        "default": false
+      },
+      "suppress_all_emails": {
+        "type": "boolean",
+        "description": "If true, Ziflow will not send any emails regarding this proof. The only emails that can be triggered are the emails that are sent when using the 'remind' function within the web application.",
+        "example": false,
+        "default": false
+      },
+      "suppress_creation_email": {
+        "type": "boolean",
+        "description": "If true, \"New proof created\" email will not be sent to proof owner.",
+        "example": false,
+        "default": false
+      },
+      "brief": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text that will be displayed in Brief section. Available on Standard, Pro and Enterprise editions only.",
+            "example": "Example brief text"
+          }
+        },
+        "nullable": true
+      },
+      "proof_security": {
+        "$ref": "#/ProofSecurity"
+      },
+      "pass_through_value": {
+        "type": "string",
+        "description": "Field allowing to attach a value to a proof that is passed back on the proof and webhook events to easily identify the proof in your own system. Field accepts max of 1024 characters.",
+        "example": "1f1782e1",
+        "nullable": true
+      },
+      "email_branding": {
+        "type": "object",
+        "properties": {
+          "custom_button": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "Enable custom button in proof's emails",
+                "example": true,
+                "default": false
+              },
+              "label": {
+                "type": "string",
+                "description": "Text visible on custom button. Max 50 characters. If custom button is enabled, this field is mandatory.",
+                "example": "Open in my app"
+              },
+              "url": {
+                "type": "string",
+                "description": "URL where user will be redirected after clicking custom button. If custom button is enabled, this field is mandatory.",
+                "example": "https://www.myapp.com/task/123"
+              }
+            },
+            "description": "Definition of custom button"
+          },
+          "hide_open_proof_button": {
+            "type": "boolean",
+            "description": "Hide standard 'Open proof' button in proof's emails",
+            "example": true,
+            "default": false
+          },
+          "replace_all_proof_urls": {
+            "type": "string",
+            "description": "Provide URL that will replace all links pointing to Ziflow Viewer",
+            "example": "https://www.myapp.com/task/123"
+          }
+        },
+        "description": "Available on Pro and Enterprise editions only",
+        "nullable": true
+      },
+      "subscription": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "example": true,
+            "default": false
+          },
+          "permissions": {
+            "type": "string",
+            "example": "comment",
+            "default": "comment",
+            "enum": [
+              "comment",
+              "comment_decisions"
+            ]
+          },
+          "added_to_stage": {
+            "type": "string",
+            "description": "Stage to which new subscribers will be added, \"new_proof_subscribers\" value available only on Enterprise edition",
+            "example": "first_stage",
+            "default": "first_stage",
+            "enum": [
+              "first_stage",
+              "last_stage",
+              "new_proof_subscribers"
+            ]
+          },
+          "stage_name": {
+            "type": "string",
+            "description": "Stage name for \"new_proof_subscribers\" value",
+            "example": "subscribers"
+          }
+        },
+        "description": "Available on Standard, Pro and Enterprise editions.",
+        "nullable": true
+      },
+      "require_electronic_signature": {
+        "type": "boolean",
+        "description": "Available on Enterprise edition only. Enable this setting to request all reviewers to electronically sign their decisions on proof.",
+        "example": true,
+        "default": false
+      },
+      "secure_proofing": {
+        "deprecated": true,
+        "type": "boolean",
+        "example": true,
+        "description": "Use \"proof_security\" field."
+      },
+      "require_sign_in": {
+        "deprecated": true,
+        "type": "boolean",
+        "example": true,
+        "description": "Use \"proof_security\" field."
+      }
+    }
+  },
+  "CreateProofFields": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Input"
+        }
+      },
+      "combine": {
+        "type": "boolean",
+        "description": "If true, the input sources are combined into one multi-asset proof in the order passed through. Joining different asset types is allowed only on Enterprise edition. On Standard and Pro it's allowed to combine only static files. The Free editions is forced to false",
+        "example": false,
+        "default": false
+      },
+      "merge_files": {
+        "type": "string",
+        "description": "Available only on Enterprise edition. When \"combine\" is set to true and input contains files of different types, this field defines, whether files should be merged into one asset. Field \"merge_files\" overrides \"merge_static_files\" if both provided",
+        "enum": [
+          "all",
+          "static_only",
+          "none"
+        ],
+        "example": "static_only",
+        "default": "none"
+      },
+      "merge_static_files": {
+        "deprecated": true,
+        "type": "boolean",
+        "description": "Use \"merge_files\" field.",
+        "example": false
+      }
+    }
+  },
+  "PostProofNew": {
+    "required": [
+      "input",
+      "stages"
+    ],
+    "allOf": [
+      {
+        "$ref": "#/CreateProofFields"
+      },
+      {
+        "$ref": "#/ProofEditableFields"
+      },
+      {
+        "$ref": "#/ProofUpdateOnlyFields"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/PostStage"
+            }
+          },
+          "custom_properties": {
+            "type": "array",
+            "description": "Available only on Enterprise edition. Values and IDs can be obtained from GET/v1/custom-properties/proofs/groups request.",
+            "items": {
+              "$ref": "#/PostProofCustomProperties"
+            }
+          },
+          "workflow_template": {
+            "$ref": "#/PostProofWorkflowTemplate"
+          }
+        }
+      }
+    ]
+  },
+  "PostProofWorkflowTemplate": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Available only on Enterprise edition. ID of an active workflow template that should be used to create the proof",
+        "example": "43d6beaa-7e00-45a7-b0a7-3ec05f8cae10"
+      }
+    },
+    "description": "Available on proofs from Enterprise edition only",
+    "nullable": true
+  },
+  "PostStage": {
+    "required": [
+      "members"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Stage name",
+        "default": "Stage 1"
+      },
+      "final_status_calculation": {
+        "$ref": "#/FinalStatusCalculation"
+      },
+      "deadline": {
+        "type": "string",
+        "description": "Date and time in YYYY-MM-DDTHH:mm:ss.SSSZ format i.e.2019-12-15T08:30:00.000Z. Only used if the stage trigger is \"immediately\" or if the stage has started. If the stage is triggered manually or based on another stage, use the \"stage_trigger\" deadline field.",
+        "nullable": true,
+        "example": "2018-06-07T09:24:43.919Z"
+      },
+      "only_one_decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "status": {
+        "type": "object",
+        "properties": {
+          "locked": {
+            "type": "boolean",
+            "description": "Stage lock can be set on Enterprise edition only.",
+            "example": false
+          }
+        }
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PostMember"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "description": "Not allowed on plans below Enterprise.",
+        "nullable": true,
+        "example": "Custom email subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "description": "Send new proof/new version email to reviewers on Stage",
+        "default": true
+      },
+      "custom_email_message": {
+        "type": "string",
+        "description": "Not allowed on plans below Enterprise.",
+        "nullable": true,
+        "example": "Custom email message"
+      },
+      "lock": {
+        "$ref": "#/PostLock"
+      },
+      "skip": {
+        "type": "string",
+        "description": "Skip condition. Available for proof from Enterprise edition only",
+        "example": "on_completion",
+        "default": "never",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ]
+      },
+      "checklists": {
+        "type": "array",
+        "description": "List of checklist templates to be used for creating checklists in the current stage",
+        "items": {
+          "type": "object",
+          "properties": {
+            "checklist_template_id": {
+              "type": "string",
+              "description": "ID of the checklist template to generate a checklist from.",
+              "example": "aa0d6bcb-9ddd-2222-9c7c-07e0113f6111"
+            }
+          }
+        }
+      },
+      "stage_trigger": {
+        "$ref": "#/PostStageTrigger"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "description": "Available only on Enterprise edition.",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "description": "Default value forced for all editions except Enterprise.",
+        "default": true
+      },
+      "stage_previous_id": {
+        "type": "string",
+        "description": "When creating a new proof version and stage should be skipped, this field should contain ID of a stage from previous version which indicates the skip. Enterprise edition only.",
+        "example": "98ece0e3-7030-42be-8d45-2700109e1577"
+      }
+    }
+  },
+  "PostMember": {
+    "required": [
+      "email"
+    ],
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "view": {
+        "type": "boolean",
+        "description": "Always true",
+        "example": true
+      },
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "example": false,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Allows to give guest reviewers permissions to share the proof. Available only on Enterprise edition",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      }
+    }
+  },
+  "PostStageTrigger": {
+    "type": "object",
+    "properties": {
+      "trigger_id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "98ece0e3-7030-42be-8d45-2700109e1577"
+      },
+      "trigger": {
+        "$ref": "#/PostTrigger"
+      },
+      "deadline": {
+        "$ref": "#/Deadline"
+      }
+    },
+    "description": "Available only on Enterprise edition",
+    "nullable": true
+  },
+  "StageTriggerTypes": {
+    "type": "string",
+    "description": "Available on Enterprise edition only. On other editions forced to \"immediately\".",
+    "example": "on_approved",
+    "enum": [
+      "immediately",
+      "manual",
+      "on_completion",
+      "on_approved",
+      "on_approved_or_approvedwithchanges",
+      "deadline_reached",
+      "on_changes_required"
+    ]
+  },
+  "PostTrigger": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "$ref": "#/StageTriggerTypes"
+      },
+      "parent_stage_name": {
+        "type": "string",
+        "description": "Available on Enterprise edition only.",
+        "example": "Stage 2"
+      },
+      "or_deadline": {
+        "type": "boolean",
+        "description": "If true, stage will start when one of conditions is fulfilled - trigger type condition or parent stage reaches it's deadline. Works with all trigger types except \"immediately\", \"manual\" and \"deadline_reached\". Available on Enterprise edition only.",
+        "example": true,
+        "default": false
+      }
+    }
+  },
+  "PostLock": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "next_stage_starts",
+        "description": "When null, then it's set to \"Never\"",
+        "enum": [
+          "manual",
+          "on_completion",
+          "all_dependent_stages_started",
+          "next_stage_starts",
+          "on_deadline"
+        ]
+      },
+      "next_stage_name": {
+        "type": "string",
+        "example": "Next stage"
+      }
+    },
+    "description": "Available only on Enterprise edition.",
+    "nullable": true
+  },
+  "Input": {
+    "required": [
+      "source",
+      "type"
+    ],
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "URL to proof file, can be parametrized. <a href=\"https://help.ziflow.com/hc/en-us/articles/30725353774740-Supported-File-Media-Formats\" target=\"_blank\" rel=\"noopener noreferrer\">Supported file types</a> . ",
+        "example": "http://google.com"
+      },
+      "type": {
+        "type": "string",
+        "example": "web-static",
+        "enum": [
+          "file",
+          "web-static",
+          "web-interactive"
+        ]
+      },
+      "nickname": {
+        "type": "string",
+        "description": "Value matching Nickname from AWS Credentials, that should be used to access given file. Credentials should be set in API Account Settings. For more information please see our <a href=\"https://help.ziflow.com/hc/en-us/articles/30725029040148-S3-Credentials\" target=\"_blank\" rel=\"noopener noreferrer\">help section</a>. If you want to use credentials to access your file, please provide URL in format: s3://{bucket-name}/{folder-name}/{file-name}",
+        "example": "unique credentials name"
+      },
+      "subtitles": {
+        "type": "array",
+        "description": "Allows to define the source of subtitle file for video proofs( *.vtt or *.srt). Currently only one subtitle file can be submitted.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "description": "URL to subtitles file, can be parametrized. Currently supported file types are *.srt and *.vtt",
+              "example": "http://domain.com/file.srt"
+            },
+            "nickname": {
+              "type": "string",
+              "description": "Optional field. Nickname must be set in Account Settings along with AWS Credentials(Amazon S3 storage) to use when accessing given file. For more information please see our <a href=\"https://help.ziflow.com/hc/en-us/articles/30725029040148-S3-Credentials\" target=\"_blank\" rel=\"noopener noreferrer\">help section</a>. If you want to use credentials to access your file, please provide URL in format: s3://{bucket-name}/{folder-name}/{file-name}",
+              "example": "unique credentials name"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Proof": {
+    "allOf": [
+      {
+        "$ref": "#/ProofEditableFields"
+      },
+      {
+        "$ref": "#/ProofFieldsReadOnly"
+      },
+      {
+        "$ref": "./integrationProperties.json#/GetIntegrationProperties"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/Stage"
+            }
+          },
+          "custom_properties": {
+            "type": "array",
+            "description": "Available only on Enterprise edition",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Property Group ID",
+                  "example": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Property Group name",
+                  "example": "Property group"
+                },
+                "properties": {
+                  "type": "array",
+                  "description": "List of properties in the group",
+                  "items": {
+                    "$ref": "#/GetProofProperties"
+                  }
+                }
+              }
+            }
+          },
+          "workflow_template": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Workflow template name",
+                "example": "Template name"
+              },
+              "id": {
+                "$ref": "./../openapi.json#/components/schemas/id"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Stage": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "example": "Stage 1",
+        "default": "Stage 1"
+      },
+      "stage_previous_id": {
+        "type": "string",
+        "description": "If stage is skipped, this is ID of the stage from previous proof version that is responsible for the skip. Available for proofs created on Enterprise edition only",
+        "nullable": true,
+        "example": "98ece0e3-7030-42be-8d45-2700109e1577"
+      },
+      "deadline": {
+        "type": "string",
+        "description": "Deadline date and time.",
+        "nullable": true,
+        "example": "2018-06-07T09:24:43.919Z"
+      },
+      "final_status_calculation": {
+        "$ref": "#/FinalStatusCalculation"
+      },
+      "only_one_decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "status": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "\"not_started\" option appears on Enterprise edition only.",
+            "readOnly": true,
+            "example": "in_progress",
+            "enum": [
+              "in_progress",
+              "not_started",
+              "completed",
+              "view_only"
+            ]
+          },
+          "progress": {
+            "$ref": "#/Progress"
+          },
+          "decision_status": {
+            "type": "string",
+            "description": "If the stage does not contain any reviewers with decision rights, the decision_status will be \"not_relevant\" and the stage status will be set to \"completed\"",
+            "readOnly": true,
+            "example": "changes_required",
+            "enum": [
+              "changes_required",
+              "approved_with_changes",
+              "approved",
+              "not_relevant"
+            ]
+          },
+          "decision_status_label": {
+            "type": "string",
+            "description": "Pro and Enterprise editions only. When custom decision labels are set for tenant, their value will be returned in this field.",
+            "example": "Approved and verified",
+            "default": null
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Stage lock can be set on Enterprise edition only. If stage is \"not_started\", \"lock\" property is set for true - automatically unlocks when the stage starts.",
+            "example": false
+          }
+        }
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Member"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "nullable": true,
+        "example": "Email custom subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "description": "Send new proof/new version email to reviewers on Stage",
+        "default": true
+      },
+      "custom_email_message": {
+        "type": "string",
+        "nullable": true,
+        "example": "Email custom message"
+      },
+      "lock": {
+        "$ref": "#/Lock"
+      },
+      "skip": {
+        "type": "string",
+        "description": "Skip condition. Available for proofs created on Enterprise edition only",
+        "example": "on_completion",
+        "default": "never",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ]
+      },
+      "skipped": {
+        "type": "boolean",
+        "description": "Informs if stage is skipped or not. Available for proofs created on Enterprise edition only",
+        "example": true,
+        "default": false
+      },
+      "checklists": {
+        "type": "array",
+        "description": "An array of checklists associated with the current stage.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "checklist_template_id": {
+              "type": "string",
+              "description": "ID of the checklist template from which this checklist was generated.",
+              "example": "aa0d6bcb-9ddd-2222-9c7c-07e0113f6111"
+            },
+            "checklist_id": {
+              "type": "string",
+              "description": "Unique ID of the checklist instance created for this stage.",
+              "example": "aa0d6bcb-9ddd-2222-9c7c-07e0113f6111"
+            }
+          }
+        }
+      },
+      "stage_trigger": {
+        "$ref": "#/StageTrigger"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "description": "Available only on Enterprise edition.",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "description": "Default value forced for all editions except Enterprise.",
+        "default": true
+      }
+    }
+  },
+  "StageTrigger": {
+    "type": "object",
+    "properties": {
+      "trigger_id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "f7eb8492-b462-4259-af51-02ed1baaad12"
+      },
+      "trigger": {
+        "$ref": "#/Trigger"
+      },
+      "deadline": {
+        "$ref": "#/Deadline"
+      }
+    }
+  },
+  "Deadline": {
+    "type": "object",
+    "properties": {
+      "days": {
+        "type": "integer",
+        "nullable": true,
+        "example": 5,
+        "description": "Number of business days. Max 100."
+      },
+      "hours": {
+        "type": "integer",
+        "nullable": true,
+        "example": 8
+      },
+      "time": {
+        "type": "string",
+        "description": "UTC time",
+        "nullable": true,
+        "example": "09:00:00.000Z"
+      }
+    },
+    "description": "Available on Enterprise edition only. Object can be successfully set during POST/proofs or PUT/proofs requests only for stages which are \"not_started\" (\"stage_trigger\" type is different than \"immediately\"). On stage start, deadline will be calculated and set in \"deadline\" field where it can be later modified if needed. Updating this object on \"in_progress\" or \"completed\" stage will be ignored."
+  },
+  "Trigger": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "$ref": "#/StageTriggerTypes"
+      },
+      "parent_stage_id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "parent_stage_name": {
+        "type": "string",
+        "example": "Stage name"
+      },
+      "or_deadline": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      }
+    },
+    "nullable": true
+  },
+  "Lock": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "manual",
+        "description": "When null, then it's set to \"Never\"",
+        "enum": [
+          "manual",
+          "on_completion",
+          "all_dependent_stages_started",
+          "next_stage_starts",
+          "on_deadline"
+        ]
+      },
+      "next_stage_name": {
+        "type": "string",
+        "example": "Marketing Team"
+      },
+      "next_stage_id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      }
+    },
+    "nullable": true
+  },
+  "Member": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "contact": {
+        "$ref": "./people.json#/Contact"
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "view": {
+        "type": "boolean",
+        "description": "Always true",
+        "example": true,
+        "default": true
+      },
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Allows to give guest reviewers permissions to share the proof. Available only on Enterprise edition",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      },
+      "progress": {
+        "$ref": "#/Progress"
+      },
+      "proof_url": {
+        "type": "string",
+        "description": "Visible only to admin and proof owner",
+        "readOnly": true,
+        "example": "https://subdomain.com/proof/123456789"
+      },
+      "decision_status": {
+        "type": "string",
+        "readOnly": true,
+        "example": "approved",
+        "enum": [
+          "changes_required",
+          "approved_with_changes",
+          "approved",
+          "not_relevant",
+          "in_progress"
+        ]
+      },
+      "decision_status_label": {
+        "type": "string",
+        "description": "Pro and Enterprise editions only. When custom decision labels are set for tenant, their value will be returned in this field.",
+        "example": "Approved and verified",
+        "default": null
+      },
+      "decision_checklist": {
+        "$ref": "./decisionChecklist.json#/DecisionChecklistOptionsMemberObject"
+      },
+      "decision_date": {
+        "type": "string",
+        "description": "Date and time of the reviewer's decision",
+        "readOnly": true,
+        "example": "2024-10-01T10:58:59.305Z"
+      },
+      "comments": {
+        "type": "integer",
+        "readOnly": true,
+        "example": 3
+      },
+      "replies": {
+        "type": "integer",
+        "readOnly": true,
+        "example": 2
+      },
+      "electronically_signed": {
+        "type": "boolean",
+        "description": "Available on Enterprise edition. Value is set to true only when decision is electronically signed. Decision can be electronically signed in Proof Viewer.",
+        "example": true,
+        "default": false
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      }
+    }
+  },
+  "Progress": {
+    "type": "object",
+    "properties": {
+      "notified": {
+        "type": "boolean",
+        "readOnly": true,
+        "example": true
+      },
+      "opened": {
+        "type": "boolean",
+        "readOnly": true,
+        "example": true
+      },
+      "commented": {
+        "type": "boolean",
+        "readOnly": true,
+        "example": true
+      },
+      "completed": {
+        "type": "boolean",
+        "readOnly": true,
+        "example": false
+      }
+    }
+  },
+  "SourceFiles": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "readOnly": true,
+          "example": "742b1b73-c40f-46d7-93a8-0419a3bab7d0"
+        },
+        "type": {
+          "type": "string",
+          "readOnly": true,
+          "example": "web-static",
+          "enum": [
+            "file",
+            "web-static",
+            "web-interactive"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "File name",
+          "readOnly": true,
+          "example": "https://google/com"
+        },
+        "subtitles": {
+          "type": "array",
+          "nullable": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "readOnly": true,
+                "example": "742b1b73-c40f-46d7-93a8-0419a3bab123"
+              },
+              "type": {
+                "type": "string",
+                "readOnly": true,
+                "example": "subtitle",
+                "enum": [
+                  "subtitle"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "description": "Subtitles file name",
+                "readOnly": true,
+                "example": "subtitles_en.srt"
+              },
+              "size": {
+                "type": "number",
+                "description": "File size in bytes",
+                "nullable": true,
+                "readOnly": true,
+                "example": 120
+              }
+            }
+          }
+        },
+        "asset_id": {
+          "type": "string",
+          "readOnly": true,
+          "example": "742b1b73-c40f-46d7-93a8-0419a3bab7d0",
+          "description": "ID of an asset file belongs to. For 2 files merged into one in value of this field will be the same."
+        }
+      }
+    }
+  },
+  "Versions": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "object",
+          "description": "If \"minor_version\": true, field returns double value X.y, where X is last major version and y is number of minor version, i.e. 0.1, 2.3, 1.1",
+          "readOnly": true,
+          "example": "1"
+        },
+        "version_id": {
+          "type": "string",
+          "readOnly": true,
+          "example": "adbe0c29-819a-43ab-8f47-8dd9e71c7fd9"
+        }
+      },
+      "readOnly": true
+    }
+  },
+  "ProofIdResponse": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "ID of created item.",
+        "example": "0d446679-7beb-4883-86a8-5da8db72980b"
+      }
+    }
+  },
+  "ProofFromTemplate": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "workflow_template": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Available only on Enterprise edition. ID of an active template required to create proof from template",
+              "example": "43d6beaa-7e00-45a7-b0a7-3ec05f8cae10"
+            },
+            "name": {
+              "type": "string",
+              "description": "Available only on Enterprise edition",
+              "example": "web proof template"
+            }
+          },
+          "description": "\"workflow_template\" property object is present only if proof was created from template - otherwise response contains only \"id\" property",
+          "nullable": true
+        },
+        "id": {
+          "type": "string",
+          "example": "0d446679-7beb-4883-86a8-5da8db72980b"
+        }
+      }
+    }
+  },
+  "PutProof": {
+    "type": "object",
+    "allOf": [
+      {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/PutStage"
+            }
+          },
+          "workflow_template": {
+            "allOf": [
+              {
+                "$ref": "#/PostProofWorkflowTemplate"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "append_stages": {
+                    "type": "boolean",
+                    "description": "Defines if template stages should be added to the proof at the end of workflow or replace proof's stages",
+                    "example": true,
+                    "default": false
+                  }
+                },
+                "description": "Available on proofs from Enterprise edition only",
+                "nullable": true
+              }
+            ]
+          },
+          "custom_properties": {
+            "type": "array",
+            "description": "Available only on Enterprise edition. Values and IDs can be obtained from GET/v1/custom-properties/proofs/groups request.",
+            "items": {
+              "$ref": "#/PostProofCustomProperties"
+            }
+          }
+        }
+      },
+      {
+        "$ref": "#/ProofEditableFields"
+      },
+      {
+        "$ref": "#/ProofUpdateOnlyFields"
+      }
+    ]
+  },
+  "PutStage": {
+    "required": [
+      "id",
+      "members"
+    ],
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Provide ID of every stage you wish to change or leave unchanged - missing stage ID will be deleted.",
+        "example": "6fb38b0a-1bbc-40ee-b1d1-656e2c3070f7"
+      },
+      "name": {
+        "type": "string",
+        "example": "New Stage name",
+        "default": "Stage 1"
+      },
+      "deadline": {
+        "type": "string",
+        "description": "Date and time. Only used if the stage trigger is \"immediately\" or if the stage has started. If the stage is triggered manually or based on another stage, use the \"stage_trigger\" deadline field.",
+        "nullable": true,
+        "example": "2018-06-07T09:24:43.919Z"
+      },
+      "final_status_calculation": {
+        "$ref": "#/FinalStatusCalculation"
+      },
+      "only_one_decision": {
+        "deprecated": true,
+        "type": "boolean",
+        "description": "Functionality moved to \"final_status_calculation\" field"
+      },
+      "status": {
+        "type": "object",
+        "properties": {
+          "locked": {
+            "type": "boolean",
+            "description": "Stage lock can be set on Enterprise edition only.",
+            "example": false
+          }
+        }
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PutMember"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "description": "Not allowed on plans below Enterprise.",
+        "nullable": true,
+        "example": "Updated custom subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "description": "Send new proof/new version email to reviewers on Stage",
+        "default": true
+      },
+      "custom_email_message": {
+        "type": "string",
+        "description": "Not allowed on plans below Enterprise.",
+        "nullable": true,
+        "example": "Updated custom message"
+      },
+      "lock": {
+        "$ref": "#/Lock"
+      },
+      "skip": {
+        "type": "string",
+        "description": "Skip stage in next version condition. Available for proofs created on Enterprise edition only",
+        "example": "on_completion",
+        "default": "never",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ]
+      },
+      "checklists": {
+        "type": "array",
+        "description": "List of checklist templates to be used for updating checklists in the current stage",
+        "items": {
+          "type": "object",
+          "properties": {
+            "checklist_template_id": {
+              "type": "string",
+              "description": "ID of the checklist template to generate a checklist from.",
+              "example": "aa0d6bcb-9ddd-2222-9c7c-07e0113f6111"
+            }
+          }
+        }
+      },
+      "stage_trigger": {
+        "$ref": "#/StageTrigger"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "description": "Available only on Enterprise edition.",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "description": "Default value forced for all editions except Enterprise.",
+        "default": true
+      }
+    }
+  },
+  "PutMember": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Provide ID of every member you wish to change or leave unchanged - missing stage ID will be deleted.",
+        "example": "6fb38b0a-1bbc-40ee-b1d1-656e2c3070f7"
+      },
+      "email": {
+        "type": "string",
+        "example": "new.reviewer@domain.com"
+      },
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "example": false,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Allows to give guest reviewers permissions to share the proof. Available only on Enterprise edition",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      }
+    }
+  },
+  "PostSummary": {
+    "type": "object",
+    "properties": {
+      "response_url": {
+        "type": "string",
+        "example": "https://your-webhook-endpoint.com"
+      },
+      "all_versions": {
+        "type": "string",
+        "description": "Export all proof versions",
+        "example": "true",
+        "default": "false"
+      },
+      "markups_thumbnail": {
+        "type": "string",
+        "description": "Specifies comment's markups layout in the export",
+        "default": "small_markup_area",
+        "enum": [
+          "small_markup_area",
+          "small_full_page",
+          "big_full_page"
+        ]
+      },
+      "stage_summary": {
+        "type": "string",
+        "description": "Specifies presence and details of proof workflow on PDF export. \"none\" removes workflow section from the export.",
+        "default": "all",
+        "enum": [
+          "all",
+          "none"
+        ]
+      }
+    }
+  },
+  "FinalStatusCalculation": {
+    "type": "object",
+    "description": "Defines how stage decision status is calculated. \"all_decisions\" - all decisions must be made to calculate the stage status.\n \"only_one_decision\" - any single decision is enough to calculate the stage status. \n \"primary_decision_maker\" - selected reviewer's decision will calculate the stage status.  \"reviewer_id\" or \"reviewer_email\" must be provided for the \"primary_decision_maker\" option.",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId",
+        "description": "If type \"primary_decision_maker\" defines the reviewer, who's decision will decide on stage status"
+      },
+      "reviewer_email": {
+        "type": "string",
+        "example": "reviewer@domain.com",
+        "description": "If type \"primary_decision_maker\" defines the reviewer, who's decision will decide on stage status"
+      },
+      "type": {
+        "enum": [
+          "all_decisions",
+          "only_one_decision",
+          "primary_decision_maker"
+        ],
+        "type": "string",
+        "example": "primary_decision_maker",
+        "default": "all_decisions",
+        "description": "\"primary_decision_maker\" option is available on Enterprise edition only"
+      }
+    }
+  },
+  "PostPdfSummary": {
+    "type": "object",
+    "properties": {
+      "response_url": {
+        "type": "string",
+        "description": "Endpoint URL where webhook event with pdf export details will be sent",
+        "example": "https://your-webhook-endpoint.com"
+      }
+    }
+  },
+  "ProofValueEnum": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Option ID",
+        "example": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+      },
+      "value": {
+        "type": "string",
+        "description": "Option value",
+        "example": "Radio option name"
+      }
+    },
+    "description": "Object defining option to be chosen for radio, checkbox and list property type. For list and radio only one can be set, for checkbox - multiple."
+  },
+  "PostProofProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "description": "Property name",
+        "example": "Property name"
+      },
+      "value": {
+        "type": "string",
+        "description": "Field used to set value for single-line, multi-line, number and date property types. Date is accepted only in format yyyy-MM-dd. Double numbers must be separated with dot ex. 35.20",
+        "nullable": true,
+        "example": "some text value"
+      },
+      "value_user": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Field used to set value for user property type. Only user from tenant can be set.",
+            "example": "user.name@domain.com"
+          }
+        },
+        "nullable": true
+      },
+      "value_enum": {
+        "type": "array",
+        "nullable": true,
+        "items": {
+          "$ref": "#/ProofValueEnum"
+        }
+      }
+    }
+  },
+  "GetProofProperties": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Property ID",
+        "example": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+      },
+      "name": {
+        "type": "string",
+        "description": "Property name",
+        "example": "Property name"
+      },
+      "value": {
+        "type": "string",
+        "description": "Value for single-line, multiline, number, and date property types",
+        "example": "some text value"
+      },
+      "value_user": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User email",
+            "example": "user.name@domain.com"
+          },
+          "contact": {
+            "$ref": "./people.json#/Contact"
+          }
+        },
+        "description": "Value present for user property type"
+      },
+      "value_enum": {
+        "type": "array",
+        "items": {
+          "$ref": "#/ProofValueEnum"
+        }
+      }
+    }
+  },
+  "GetEmails": {
+    "type": "object",
+    "properties": {
+      "emails": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "Ziflow"
+                },
+                "address": {
+                  "type": "string",
+                  "format": "email",
+                  "example": "no-reply@ziflow.com"
+                }
+              }
+            },
+            "to": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "User Name"
+                },
+                "address": {
+                  "type": "string",
+                  "format": "email",
+                  "example": "user@ziflow.com"
+                }
+              }
+            },
+            "subject": {
+              "type": "string",
+              "description": "The subject of the email message. If message contains tokens they will be presented as parsed value for example original message: `New Proof to Review: ${proof.name} - ${current.date}` will be returned as `New Proof to Review: Marketing Campaign.pdf - 01 Jan 2025`",
+              "example": "New Proof to Review: Marketing Campaign.pdf - 01 Jan 2025"
+            },
+            "content_url": {
+              "type": "string",
+              "format": "url",
+              "description": "AWS URL to email HTML valid for 5 minutes from response return. URL contains params Z-Amz-Date  which contains date and time of URL generation and Z-Amz-Expires which defines expiration time in seconds.",
+              "example": "https://ziflow-proofs.s3.amazonaws.com/EmailLog/9183cd40-6f2f-4bc6-a20f-25ed45/3b3c7751-99e4-4f00-8ae0-fb104a/ac7efe51-c33c-49f4-a212-0b2304/15105524-377a-49ec-8114-88b4b09?X-Amz-Security-Token=IQoJb3JpZ2luX2g0BOF025P8uc8OJcELGhoN7tK2%2BNzpzed5i0%2BCzArx6A2NNkEZ40KH4SM%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20250307T143541Z&X-Amz-SignedHeaders=host&X-Amz-Credential=ASIA3LU2NQ0305%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=300&X-Amz-Signature=3aacb2e8ee8068cf5e129a6a9402ec3d"
+            },
+            "sent_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Date and time when the email was sent in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+              "example": "2025-01-01T10:55:18.478Z"
+            }
+          }
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "ChecklistItemValue": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "string",
+        "description": "Use 'pass' or 'fail' for pass/fail items, 'checked' for simple checkboxes, or null to clear the value.",
+        "example": "checked",
+        "enum": [
+          "pass",
+          "fail",
+          null,
+          "checked"
+        ]
+      }
+    }
+  },
+  "MarkItemResponse": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "$ref": "#/ChecklistItemValue"
+      },
+      "contact": {
+        "type": "object",
+        "description": "Information about the user who updated the checklist item",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "39ad4e93-5472-4219-84f8-c741afc54af1"
+          },
+          "email": {
+            "type": "string",
+            "example": "designer@example.com"
+          }
+        }
+      },
+      "reviewer_id": {
+        "type": "string",
+        "description": "ID of the reviewer who updated the checklist item",
+        "example": "50c7f330-32fb-4dc6-b45d-d09758708b6a"
+      },
+      "updated_at": {
+        "type": "string",
+        "description": "Timestamp when the checklist item was updated (in ISO 8601 format)",
+        "example": "2025-03-19T13:15:00.256Z"
+      }
+    }
+  },
+  "ChecklistItem": {
+    "type": "array",
+    "description": "Checklist items",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Checklist item ID",
+          "example": "da8095ca-b030-42ab-b888-fb8cd6fb8045"
+        },
+        "template_element_id": {
+          "type": "string",
+          "description": "Item ID from checklist template",
+          "example": "cd0283e6-e443-4b90-8180-f980ff46615f"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the checklist item",
+          "example": "Example Item name"
+        },
+        "item_type": {
+          "type": "string",
+          "description": "Type of the item (e.g. 'basic', 'pass_fail')",
+          "example": "basic"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description for the Item",
+          "example": "Example Item Description"
+        },
+        "comments": {
+          "type": "array",
+          "description": "Array of comment IDs associated with this checklist item",
+          "example": [
+            "6a3f4d34-2595-48de-975b-c2ff54fa71da"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "nullable": true
+        },
+        "major_version": {
+          "type": "integer",
+          "description": "Major version number of the checklist item",
+          "example": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/MarkItemResponse"
+          }
+        }
+      }
+    }
+  },
+  "GetStageChecklist": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Checklist ID",
+        "example": "39ad4e93-5472-4219-84f8-c741afc54af1"
+      },
+      "checklist_template_id": {
+        "type": "string",
+        "description": "Checklist template ID",
+        "example": "39ad4e93-5472-4219-84f8-c741afc54af1"
+      },
+      "name": {
+        "type": "string",
+        "description": "Checklist name",
+        "example": "Example checklist name"
+      },
+      "description": {
+        "type": "string",
+        "description": "Checklist description",
+        "example": "Example checklist description"
+      },
+      "elements": {
+        "oneOf": [
+          {
+            "$ref": "#/Sections"
+          },
+          {
+            "$ref": "#/Items"
+          }
+        ]
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Timestamp when the checklist item was added to stage (in ISO 8601 format)",
+        "example": "2025-03-19T13:15:00.256Z"
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Timestamp when the checklist was updated (in ISO 8601 format)",
+        "example": "2025-03-19T13:15:00.256Z"
+      }
+    }
+  },
+  "Sections": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "type": "array",
+        "description": "Sections lists in checklist",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Section ID",
+              "example": "b32b2968-aefd-4cc6-bdfe-f4e5a9995332"
+            },
+            "template_element_id": {
+              "type": "string",
+              "description": "Section ID from checklist template",
+              "example": "4eb3db3f-2ce4-4f1e-88a7-e63e66ba9431"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the section",
+              "example": "Example Section name"
+            },
+            "items": {
+              "$ref": "#/ChecklistItem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Items": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "$ref": "#/ChecklistItem"
+      }
+    }
+  },
+  "PostStageChecklists": {
+    "type": "array",
+    "description": "List of checklist templates to be used for creating checklists in the current stage",
+    "items": {
+      "type": "object",
+      "properties": {
+        "checklist_template_id": {
+          "type": "string",
+          "description": "ID of the checklist template to generate a checklist from.",
+          "example": "9e5e8fc9-253a-411b-b50a-b01425982b39"
+        }
+      }
+    }
+  },
+  "StageChecklists": {
+    "type": "array",
+    "description": "List of checklists",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID of the checklist",
+          "example": "b7b0029b-39f6-4054-98f7-50f8098c98bf"
+        }
+      }
+    }
+  },
+  "SearchProofsActivityResponse": {
+    "type": "object",
+    "properties": {
+      "proofs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "./../openapi.json#/components/schemas/id"
+            }
+          }
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "SearchProofsActivityRequest": {
+    "type": "object",
+    "properties": {
+      "start_date": {
+        "$ref": "./../openapi.json#/components/schemas/date"
+      },
+      "end_date": {
+        "$ref": "./../openapi.json#/components/schemas/date"
+      }
+    }
+  },
+  "PdfExportStatus": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "description": "Status of the PDF export process",
+        "enum": [
+          "in_progress",
+          "finished",
+          "expired"
+        ],
+        "example": "finished"
+      },
+      "download_link": {
+        "type": "string",
+        "nullable": true,
+        "description": "Download URL for the PDF file. Available only when status is 'finished'. Null when status is 'in_progress' or 'expired'.",
+        "example": "https://s3.amazonaws.com/ziflow-proofs/Pdfs/18c-9c360-v1-1534.pdf"
+      }
+    }
+  }
+}

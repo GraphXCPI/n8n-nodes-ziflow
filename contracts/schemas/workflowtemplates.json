@@ -1,0 +1,868 @@
+{
+  "PutStageTriggerTemplate": {
+    "type": "object",
+    "properties": {
+      "trigger_id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "trigger": {
+        "$ref": "./proofs.json#/Trigger"
+      },
+      "deadline": {
+        "$ref": "#/TemplateDeadline"
+      }
+    }
+  },
+  "TemplateDeadline": {
+    "type": "object",
+    "properties": {
+      "days": {
+        "type": "integer",
+        "nullable": true,
+        "example": 5,
+        "description": "Number of business days. Max 100."
+      },
+      "hours": {
+        "type": "integer",
+        "nullable": true,
+        "example": 8
+      },
+      "time": {
+        "type": "string",
+        "description": "UTC time",
+        "nullable": true,
+        "example": "09:00:00.000Z"
+      }
+    }
+  },
+  "GetWorkflowTemplateStage": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "default": "Stage 1",
+        "example": "Stage 1"
+      },
+      "stage_previous_id": {
+        "type": "string",
+        "format": "uuid",
+        "example": null,
+        "nullable": true
+      },
+      "deadline": {
+        "type": "string",
+        "description": "Deadline date and time. Always null.",
+        "nullable": true,
+        "example": null
+      },
+      "final_status_calculation": {
+        "$ref": "./proofs.json#/FinalStatusCalculation"
+      },
+      "only_one_decision": {
+        "type": "boolean",
+        "default": false,
+        "example": true
+      },
+      "status": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "in_progress",
+              "not_started",
+              "completed"
+            ],
+            "type": "string",
+            "example": "in_progress",
+            "readOnly": true,
+            "description": "\"not_started\" option appears on Enterprise edition only."
+          },
+          "progress": {
+            "type": "object",
+            "example": null
+          },
+          "decision_status": {
+            "type": "string",
+            "example": null
+          },
+          "decision_status_label": {
+            "type": "string",
+            "example": null,
+            "description": "Custom decision label field.",
+            "default": null
+          },
+          "locked": {
+            "type": "boolean",
+            "example": false,
+            "description": "Stage lock can be set on Enterprise edition only. If stage is \"not_started\", \"lock\" property is set for true - automatically unlocks when the stage starts."
+          }
+        }
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetWorkflowTemplateMember"
+        },
+        "example": {
+          "$ref": "#/GetMembersWithOwnerExample"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "nullable": true,
+        "example": "Email custom subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "default": true,
+        "description": "Send new proof/new version email to reviewers on Stage"
+      },
+      "custom_email_message": {
+        "type": "string",
+        "nullable": true,
+        "example": "Email custom message"
+      },
+      "lock": {
+        "$ref": "./proofs.json#/Lock"
+      },
+      "skip": {
+        "type": "string",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ],
+        "description": "Skip condition",
+        "default": "never",
+        "example": "on_completion"
+      },
+      "skipped": {
+        "type": "boolean",
+        "example": false,
+        "default": false
+      },
+      "stage_trigger": {
+        "$ref": "./proofs.json#/StageTrigger"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "GetWorkflowTemplateMember": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "contact": {
+        "$ref": "./people.json#/Contact"
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "view": {
+        "type": "boolean",
+        "description": "Always true",
+        "example": true,
+        "default": true
+      },
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Allows to give guest reviewers permissions to share the proof. Available only on Enterprise edition",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      },
+      "progress": {
+        "type": "string",
+        "example": null
+      },
+      "comments": {
+        "type": "integer",
+        "example": 0
+      },
+      "replies": {
+        "type": "integer",
+        "example": 0
+      },
+      "proof_url": {
+        "type": "string",
+        "example": null
+      },
+      "decision_status": {
+        "type": "string",
+        "example": null
+      },
+      "decision_status_label": {
+        "type": "string",
+        "description": "Custom decision label field.",
+        "example": null,
+        "default": null
+      },
+      "decision_checklist": {
+        "type": "object",
+        "properties": {},
+        "example": null
+      },
+      "decision_date": {
+        "type": "string",
+        "example": null
+      },
+      "electronically_signed": {
+        "type": "boolean",
+        "description": "Available on Enterprise edition. Value is set to true only when decision is electronically signed. Decision can be electronically signed in Proof Viewer.",
+        "example": true,
+        "default": false
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      },
+      "proof_owner": {
+        "type": "boolean",
+        "example": false
+      }
+    }
+  },
+  "GetWorkflowTemplateMockProofOwner": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "937a9fc3-db38-484f-ad99-e119ee9292e3"
+      },
+      "contact": {
+        "type": "string",
+        "example": null
+      },
+      "email": {
+        "type": "string",
+        "example": ""
+      },
+      "view": {
+        "type": "boolean",
+        "description": "Always true",
+        "example": true,
+        "default": true
+      },
+      "comment": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "manage": {
+        "type": "boolean",
+        "description": "Always true",
+        "example": true,
+        "default": true
+      },
+      "share": {
+        "type": "boolean",
+        "description": "Allows to give guest reviewers permissions to share the proof. Available only on Enterprise edition",
+        "example": true
+      },
+      "notification": {
+        "$ref": "./people.json#/Notification"
+      },
+      "progress": {
+        "type": "string",
+        "example": null
+      },
+      "comments": {
+        "type": "integer",
+        "example": 0
+      },
+      "replies": {
+        "type": "integer",
+        "example": 0
+      },
+      "proof_url": {
+        "type": "string",
+        "example": null
+      },
+      "decision_status": {
+        "type": "string",
+        "example": null
+      },
+      "decision_status_label": {
+        "type": "string",
+        "description": "Custom decision label field.",
+        "example": null,
+        "default": null
+      },
+      "decision_checklist": {
+        "type": "object",
+        "properties": {},
+        "example": null
+      },
+      "decision_date": {
+        "type": "string",
+        "example": null
+      },
+      "electronically_signed": {
+        "type": "boolean",
+        "description": "Available on Enterprise edition. Value is set to true only when decision is electronically signed. Decision can be electronically signed in Proof Viewer.",
+        "example": true,
+        "default": false
+      },
+      "created_by": {
+        "type": "string",
+        "example": null
+      },
+      "proof_owner": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "WorkflowTemplatesList": {
+    "type": "array",
+    "items": {
+      "$ref": "#/GetWorkflowTemplate"
+    }
+  },
+  "GetWorkflowTemplate": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "14f19fba-6fea-4df6-b0d4-59d4827a4ac5"
+      },
+      "name": {
+        "type": "string",
+        "example": "template name"
+      },
+      "owner": {
+        "$ref": "./people.json#/Contact"
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-06-11T14:03:15.000Z"
+      },
+      "stages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetWorkflowTemplateStage"
+        }
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "permissions": {
+        "$ref": "#/TemplatePermissions"
+      }
+    }
+  },
+  "TemplatePermissions": {
+    "type": "object",
+    "properties": {
+      "add_stages": {
+        "type": "boolean",
+        "default": true
+      },
+      "remove_stages": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_name": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_trigger": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_deadline": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_lock_mechanism": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_status_calculation": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_private_comments_ability": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_stage_invitation_message": {
+        "type": "boolean",
+        "default": true
+      },
+      "add_reviewers": {
+        "type": "boolean",
+        "default": true
+      },
+      "remove_reviewers": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_reviewer_roles": {
+        "type": "boolean",
+        "default": true
+      },
+      "change_reviewer_notification_preferences": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "PostWorkflowTemplate": {
+    "required": [
+      "stages"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "my template name",
+        "default": "New Template"
+      },
+      "owner_email": {
+        "type": "string",
+        "description": "Optional field to define template owner different than request's author. Only user with admin permissions can be a template owner.",
+        "example": "name@domain.com"
+      },
+      "stages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PostTemplateStage"
+        }
+      },
+      "active": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "permissions": {
+        "$ref": "#/TemplatePermissions"
+      }
+    }
+  },
+  "PostTemplateStage": {
+    "required": [
+      "members"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Stage name",
+        "default": "Stage 1"
+      },
+      "final_status_calculation": {
+        "$ref": "./proofs.json#/FinalStatusCalculation"
+      },
+      "only_one_decision": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "./proofs.json#/PostMember"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "nullable": true,
+        "example": "Custom email subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "description": "Send new proof/new version email to reviewers on Stage",
+        "default": true
+      },
+      "custom_email_message": {
+        "type": "string",
+        "nullable": true,
+        "example": "Custom email message"
+      },
+      "lock": {
+        "$ref": "#/PostTemplateLock"
+      },
+      "skip": {
+        "type": "string",
+        "description": "Skip condition",
+        "example": "on_completion",
+        "default": "never",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ]
+      },
+      "stage_trigger": {
+        "$ref": "#/PostTemplateStageTriggerTemplate"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "PostTemplateLock": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "next_stage_starts",
+        "enum": [
+          "manual",
+          "on_completion",
+          "all_dependent_stages_started",
+          "next_stage_starts"
+        ]
+      },
+      "next_stage_name": {
+        "type": "string",
+        "nullable": true,
+        "example": "Next stage"
+      }
+    },
+    "nullable": true
+  },
+  "PostTemplateStageTriggerTemplate": {
+    "type": "object",
+    "properties": {
+      "trigger": {
+        "$ref": "./proofs.json#/PostTrigger"
+      },
+      "deadline": {
+        "$ref": "#/TemplateDeadline"
+      }
+    },
+    "nullable": true
+  },
+  "PutWorkflowTemplate": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "14f19fba-6fea-4df6-b0d4-59d4827a4ac5"
+      },
+      "name": {
+        "type": "string",
+        "example": "template name"
+      },
+      "owner_email": {
+        "type": "string",
+        "example": "name@domain.com"
+      },
+      "stages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PutTemplateStage"
+        }
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "permissions": {
+        "$ref": "#/TemplatePermissions"
+      }
+    }
+  },
+  "PutTemplateStageTriggerTemplate": {
+    "type": "object",
+    "properties": {
+      "trigger_id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "1d2a933b-3cb1-4028-a91b-0c8918b15582"
+      },
+      "trigger": {
+        "$ref": "#/PutTemplateTrigger"
+      },
+      "deadline": {
+        "$ref": "#/TemplateDeadline"
+      }
+    }
+  },
+  "PutTemplateTrigger": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "on_approved",
+        "enum": [
+          "immediately",
+          "manual",
+          "on_completion",
+          "on_approved",
+          "on_approved_or_approvedwithchanges",
+          "deadline_reached",
+          "on_changes_required"
+        ]
+      },
+      "parent_stage_id": {
+        "type": "string",
+        "nullable": true,
+        "example": "ea0d6aec-1929-4e1a-8a10-6531ac659d3f"
+      },
+      "or_deadline": {
+        "type": "boolean",
+        "description": "If true, stage will start when one of conditions is fulfilled - trigger type condition or parent stage reaches it's deadline. Works with all trigger types except \"immediately\", \"manual\" and \"deadline_reached\".",
+        "example": true,
+        "default": false
+      }
+    },
+    "nullable": true
+  },
+  "PutTemplateLock": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "all_dependent_stages_started",
+        "enum": [
+          "manual",
+          "on_completion",
+          "all_dependent_stages_started",
+          "next_stage_starts"
+        ]
+      },
+      "next_stage_id": {
+        "type": "string",
+        "nullable": true,
+        "example": null
+      }
+    },
+    "nullable": true
+  },
+  "PutTemplateStage": {
+    "required": [
+      "id"
+    ],
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Provide ID of every stage you wish to change or leave unchanged - missing stage ID will be deleted.",
+        "example": "6fb38b0a-1bbc-40ee-b1d1-656e2c3070f7"
+      },
+      "name": {
+        "type": "string",
+        "example": "New Stage name",
+        "default": "Stage 1"
+      },
+      "final_status_calculation": {
+        "$ref": "./proofs.json#/FinalStatusCalculation"
+      },
+      "members": {
+        "type": "array",
+        "items": {
+          "$ref": "./proofs.json#/PutMember"
+        }
+      },
+      "custom_email_subject": {
+        "type": "string",
+        "nullable": true,
+        "example": "Updated custom subject"
+      },
+      "send_new_proof_email": {
+        "type": "boolean",
+        "description": "Send new proof/new version email to reviewers on Stage",
+        "default": true
+      },
+      "custom_email_message": {
+        "type": "string",
+        "nullable": true,
+        "example": "Updated custom message"
+      },
+      "lock": {
+        "$ref": "#/PutTemplateLock"
+      },
+      "skip": {
+        "type": "string",
+        "description": "Skip condition",
+        "example": "on_completion",
+        "default": "never",
+        "enum": [
+          "never",
+          "on_approved_or_approvedwithchanges",
+          "on_approved",
+          "on_completion"
+        ]
+      },
+      "stage_trigger": {
+        "$ref": "#/PutTemplateStageTriggerTemplate"
+      },
+      "allow_private_comments": {
+        "type": "boolean",
+        "default": false
+      },
+      "allow_public_comments": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "PostStageTriggerTemplate": {
+    "type": "object",
+    "properties": {
+      "trigger_id": {
+        "type": "string",
+        "readOnly": true,
+        "example": "98ece0e3-7030-42be-8d45-2700109e1577"
+      },
+      "trigger": {
+        "$ref": "./proofs.json#/PostTrigger"
+      },
+      "deadline": {
+        "$ref": "#/TemplateDeadline"
+      }
+    },
+    "description": "Available only on Enterprise edition",
+    "nullable": true
+  },
+  "GetMembersWithOwnerExample": [
+    {
+      "id": "937a9fc3-db38-484f-ad99-e119ee9292e3",
+      "contact": null,
+      "email": "",
+      "view": true,
+      "comment": true,
+      "decision": true,
+      "manage": true,
+      "share": true,
+      "notification": "decisions",
+      "progress": null,
+      "comments": 0,
+      "replies": 0,
+      "proof_url": null,
+      "decision_status": null,
+      "decision_status_label": null,
+      "decision_checklist": null,
+      "decision_date": null,
+      "electronically_signed": true,
+      "created_by": null,
+      "proof_owner": true
+    },
+    {
+      "id": "7c7f0b55-0a34-4fc7-a009-798051a22b61",
+      "contact": {
+        "id": "ec2b4aee-42b6-42f8-92cd-264d1c9d4d0c",
+        "type": "user",
+        "first_name": "User",
+        "last_name": "Name",
+        "email": "name@domain.com",
+        "roles": [
+          "manager"
+        ],
+        "phone": 4412345678911,
+        "company": "ABC Inc",
+        "tenant": {
+          "tenant_id": "ab6d3631-b96b-49da-92c4-6b0af7fc1b48",
+          "subdomain": "your-subdomain",
+          "company_name": "Awesome Company"
+        },
+        "verified": true,
+        "blocked": false,
+        "timezone": "Europe/London",
+        "proofing_defaults": {
+          "view": true,
+          "comment": true,
+          "decision": true,
+          "share": true,
+          "manage": true,
+          "notification": "decisions"
+        },
+        "language": "en"
+      },
+      "email": "name@domain.com",
+      "view": true,
+      "comment": true,
+      "decision": true,
+      "manage": true,
+      "share": true,
+      "notification": "decisions",
+      "progress": null,
+      "comments": 0,
+      "replies": 0,
+      "proof_url": null,
+      "decision_status": null,
+      "decision_status_label": null,
+      "decision_checklist": null,
+      "decision_date": null,
+      "electronically_signed": true,
+      "created_by": {
+        "id": "ec2b4aee-42b6-42f8-92cd-264d1c9d4d0c",
+        "type": "user",
+        "first_name": "User",
+        "last_name": "Name",
+        "email": "name@domain.com",
+        "roles": [
+          "manager"
+        ],
+        "phone": 4412345678911,
+        "company": "ABC Inc",
+        "tenant": {
+          "tenant_id": "ab6d3631-b96b-49da-92c4-6b0af7fc1b48",
+          "subdomain": "your-subdomain",
+          "company_name": "Awesome Company"
+        },
+        "verified": true,
+        "blocked": false,
+        "timezone": "Europe/London",
+        "proofing_defaults": {
+          "view": true,
+          "comment": true,
+          "decision": true,
+          "share": true,
+          "manage": true,
+          "notification": "decisions"
+        },
+        "language": "en"
+      },
+      "proof_owner": false
+    }
+  ]
+}

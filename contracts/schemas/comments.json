@@ -1,0 +1,519 @@
+{
+  "PutLabelToComment": {
+    "required": [
+      "ids"
+    ],
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "13fe76c9-3fb4-7346-a511-b8dd5b5e7fbe"
+        }
+      }
+    }
+  },
+  "ResolveComment": {
+    "required": [
+      "type"
+    ],
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "type": {
+        "type": "string",
+        "example": "resolved",
+        "enum": [
+          "resolved",
+          "unresolved"
+        ]
+      }
+    }
+  },
+  "Reactions": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "$ref": "#/ReactionType"
+      },
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "reviewer_email": {
+        "type": "string",
+        "example": "reviewer@domain.com"
+      }
+    }
+  },
+  "PutReactions": {
+    "required": [
+      "type"
+    ],
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "type": {
+        "$ref": "#/ReactionType"
+      },
+      "status": {
+        "type": "boolean",
+        "default": true,
+        "example": true
+      }
+    }
+  },
+  "GetComment": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "8c265dc2-654d-4f10-99d6-b3e82417da70"
+      },
+      "parent_comment_id": {
+        "type": "string",
+        "example": null
+      },
+      "proof_id": {
+        "type": "string",
+        "example": "43d6beaa-7e00-45a7-b0a7-3ec05f8cae10"
+      },
+      "comment": {
+        "type": "string",
+        "description": "Comment text. Depending on query param \"format\" specific text formatting will be returned according to below table: \n \n <table><thead><tr><th scope=\"row\">type</th>\n<th scope=\"col\">Ziflow format</th><th scope=\"col\">Simple format</th></tr></thead><tbody><tr><td>Copied comment</td><td><p>${linkComment:lnrk8ugb35f33ieipp8qqv333<br />\n#8c265dc2-654d-4f10-99d6-b3e82417da7:file.pdf V.1}</p></td><td>Comment copied from file.pdf V.1</td></tr><tr><td>@mention</td><td>${reviewer:8c265dc2-654d-4f10-99d6-b3e82417da7}</td><td>name@domain.com</td></tr><tr><td colspan=\"1\" rowspan=\"8\">Rich text formatting</td><td>${fmt:+strong}Bold text${fmt:-strong}</td><td>Bold text</td></tr><tr><td>${fmt:+em}Italic text${fmt:-em}</td><td>Italic text</td></tr><tr><td>${fmt:+u}Underscore text${fmt:-u}</td><td><p>Underscore text</p></td></tr><tr><td >${fmt:+s}Strikethrough text${fmt:-s}</td><td>Strikethrough text</td></tr><tr><td>${fmt:+ul}${fmt:+li}bullet list 1${fmt:-li}${fmt:+li}bullet list 2${fmt:-li}${fmt:-ul}</td><td>bullet list 1bullet list 2</td></tr><tr><td>${fmt:+ol}${fmt:+li}numbered list 1${fmt:-li}${fmt:+li}numbered list 2${fmt:-li}${fmt:-ol}</td><td >numbered list 1numbered list 2</td></tr><tr><td>${fmt:+sup}superscript${fmt:-sup}</td><td >superscript</td></tr><tr><td>${fmt:+sub}subscript${fmt:-sub}</td><td>subscript</td></tr><tr><td colspan=\"1\" rowspan=\"4\">Text selection</td><td>${text:TEXT_INSERT|8c265dc2-654d-4f10-99d6-b3e82417da7:PANTONE}</td><td>\"Insert text: PANTONE\"</td></tr><tr><td>${text:TEXT_REPLACE|8c265dc2-654d-4f10-99d6-b3e82417da7:PANTONE } REPLACEMENT</td><td>\"Replace text: PANTONE \" REPLACEMENT</td></tr><tr><td>${text:TEXT_DELETE|8c265dc2-654d-4f10-99d6-b3e82417da7:PANTONE}</td><td>\"Delete text: PANTONE \"</td></tr><tr><td style=\"width:323px\">${text:TEXT_HIGHLIGHT|8c265dc2-654d-4f10-99d6-b3e82417da7:PANTONE}</td><td>\"Text highlight: PANTONE\"</td></tr></tbody></table>",
+        "example": "Make red line 10px"
+      },
+      "sequence": {
+        "type": "integer",
+        "example": 3
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-06-12T21:05:26.256Z"
+      },
+      "reviewer": {
+        "$ref": "#/Reviewer"
+      },
+      "location": {
+        "$ref": "#/Location"
+      },
+      "likes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Reviewer"
+        }
+      },
+      "replies": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Reply"
+        }
+      },
+      "attachments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "file_name": {
+              "type": "string",
+              "example": "somejpg.jpg"
+            },
+            "download_path": {
+              "type": "string",
+              "example": "https://domain-ziflow.aws.com/5rk3bk900e7jm8tmqriogll3jl/somejpg.jpg"
+            }
+          }
+        }
+      },
+      "deleted": {
+        "type": "boolean",
+        "example": false
+      },
+      "private": {
+        "type": "boolean",
+        "example": false
+      },
+      "markers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetMarkers"
+        }
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetCommentLabels"
+        }
+      },
+      "reactions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Reactions"
+        }
+      },
+      "comment_resolve": {
+        "$ref": "#/GetCommentResolve"
+      },
+      "source": {
+        "type": "string",
+        "example": null,
+        "nullable": true,
+        "description": "Comment source"
+      }
+    }
+  },
+  "GetMarkers": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "rectangle",
+          "ellipse",
+          "line",
+          "arrow",
+          "path"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "description": "Color in HEX format ",
+        "example": "#ADD8E6"
+      },
+      "start_point": {
+        "$ref": "#/Coordinates"
+      },
+      "end_point": {
+        "$ref": "#/Coordinates"
+      },
+      "svg_path": {
+        "type": "string",
+        "description": "SVG path present only for markups made using free-hand drawing (\"type\":\"path\"), adhered to  <a href=\"https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths\" target=\"_blank\" rel=\"noopener noreferrer\">standard</a>",
+        "nullable": true
+      }
+    }
+  },
+  "Markers": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "rectangle",
+          "ellipse",
+          "line",
+          "arrow"
+        ]
+      },
+      "color": {
+        "type": "string",
+        "description": "Color in HEX format ",
+        "example": "#ADD8E6"
+      },
+      "start_point": {
+        "$ref": "#/Coordinates"
+      },
+      "end_point": {
+        "$ref": "#/Coordinates"
+      }
+    }
+  },
+  "Coordinates": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "example": 154
+      },
+      "y": {
+        "type": "integer",
+        "example": 238
+      }
+    }
+  },
+  "Location": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "start_time": {
+        "type": "string",
+        "description": "Time in format HH:mm:ss.SSS",
+        "example": "00:02:51.258"
+      },
+      "end_time": {
+        "type": "string",
+        "description": "Time in format HH:mm:ss.SSS",
+        "example": "00:03:15.258"
+      },
+      "asset_id": {
+        "type": "string",
+        "example": "8c265dc2-654d-4f10-99d6-b3e82417da70"
+      }
+    },
+    "description": "For static, rich media and live website proof provide page number, for audio and video - start time"
+  },
+  "Reviewer": {
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "email": {
+        "type": "string",
+        "example": "name@domain.com"
+      }
+    }
+  },
+  "GetCommentLabels": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "63287582-5228-4b72-b2e2-87759e653ecd"
+      },
+      "label": {
+        "type": "string",
+        "example": "To do"
+      }
+    }
+  },
+  "GetCommentResolve": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Comment resolving status",
+        "example": "unresolved",
+        "enum": [
+          "resolved",
+          "unresolved"
+        ]
+      },
+      "resolve_date": {
+        "type": "string",
+        "example": "2019-01-30T10:50:21.904Z"
+      },
+      "resolve_reviewer": {
+        "$ref": "#/Reviewer"
+      },
+      "unresolve_date": {
+        "type": "string",
+        "example": "2019-01-30T10:50:21.904Z"
+      },
+      "unresolve_reviewer": {
+        "$ref": "#/Reviewer"
+      }
+    }
+  },
+  "CommentList": {
+    "type": "array",
+    "items": {
+      "$ref": "#/GetComment"
+    }
+  },
+  "PostComment": {
+    "required": [
+      "comment",
+      "location"
+    ],
+    "type": "object",
+    "properties": {
+      "parent_comment_id": {
+        "type": "string",
+        "example": null
+      },
+      "proof_id": {
+        "type": "string",
+        "example": "ee671e68-e7cb-4fa8-a9fc-9c486bfcad1c"
+      },
+      "comment": {
+        "type": "string",
+        "description": "A Reviewer on the proof can be mentioned in the comment using ${reviewer:reviewer_id}. Field accepts max of 10000 characters.",
+        "example": "We should change background color for brighter one"
+      },
+      "reviewer": {
+        "$ref": "#/Reviewer"
+      },
+      "location": {
+        "$ref": "#/Location"
+      },
+      "private": {
+        "type": "boolean",
+        "description": "Available only on Enterprise edition",
+        "default": false
+      },
+      "markers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Markers"
+        }
+      },
+      "labels": {
+        "type": "array",
+        "description": "IDs of labels",
+        "items": {
+          "type": "string",
+          "example": "63287582-5228-4b72-b2e2-87759e653ecd"
+        }
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "If true, the comment is added and immediately resolved and locked. Available on the Pro and Enterprise editions.",
+        "example": true,
+        "default": false
+      },
+      "checklist_items": {
+        "type": "array",
+        "description": "checklist item to be linked with comment",
+        "items": {
+          "type": "object",
+          "properties": {
+            "checklist_id": {
+              "type": "string",
+              "description": "ID of the checklist containing the item to be linked with comment",
+              "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+            },
+            "checklist_item_id": {
+              "type": "string",
+              "description": "ID of the checklist item to be linked with comment",
+              "example": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Reply": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "8c265dc2-654d-4f10-99d6-b3e82417da70"
+      },
+      "parent_comment_id": {
+        "type": "string",
+        "example": "bc8bb9f9-4c5f-4df7-8022-1f9a61e697fe"
+      },
+      "proof_id": {
+        "type": "string",
+        "example": "43d6beaa-7e00-45a7-b0a7-3ec05f8cae10"
+      },
+      "comment": {
+        "type": "string",
+        "example": "Agree"
+      },
+      "sequence": {
+        "type": "integer",
+        "example": 1
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-06-12T21:05:26.256Z"
+      },
+      "reviewer": {
+        "type": "object",
+        "properties": {
+          "reviewer_id": {
+            "$ref": "./reviewers.json#/ReviewerId"
+          },
+          "email": {
+            "type": "string",
+            "example": "name@domain.com"
+          }
+        }
+      },
+      "location": {
+        "$ref": "#/Location"
+      },
+      "likes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Reviewer"
+        }
+      },
+      "replies": {
+        "type": "array",
+        "description": "Array is always empty.",
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "attachments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "file_name": {
+              "type": "string",
+              "example": "somejpg.jpg"
+            },
+            "download_path": {
+              "type": "string",
+              "example": "https://domain-ziflow.aws.com/5rk3bk900e7jm8tmqriogll3jl/somejpg.jpg"
+            }
+          }
+        }
+      },
+      "deleted": {
+        "type": "boolean",
+        "example": false
+      },
+      "private": {
+        "type": "boolean",
+        "example": false
+      },
+      "markers": {
+        "type": "array",
+        "description": "Array is always empty.",
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "source": {
+        "type": "string",
+        "example": "AI",
+        "nullable": true,
+        "description": "Reply source"
+      }
+    }
+  },
+  "PostLike": {
+    "required": [
+      "like"
+    ],
+    "type": "object",
+    "properties": {
+      "reviewer_id": {
+        "$ref": "./reviewers.json#/ReviewerId"
+      },
+      "like": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "ReactionType": {
+    "type": "string",
+    "example": "like",
+    "enum": [
+      "like",
+      "insightful",
+      "verified",
+      "rejected"
+    ]
+  }
+}

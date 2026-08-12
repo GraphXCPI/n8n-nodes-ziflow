@@ -1,0 +1,183 @@
+{
+  "ScimGetUser": {
+    "type": "object",
+    "properties": {
+      "schemas": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+        }
+      },
+      "id": {
+        "type": "string",
+        "description": "User ID",
+        "example": "29737eb7-03e4-4253-9d21-448be875c333"
+      },
+      "name": {
+        "$ref": "#/ScimName"
+      },
+      "emails": {
+        "$ref": "#/ScimEmail"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "meta": {
+        "$ref": "#/ScimMeta"
+      },
+      "customAttributes": {
+        "$ref": "#/ScimRole"
+      },
+      "userName": {
+        "type": "string",
+        "description": "User email",
+        "example": "name@domain.com"
+      }
+    }
+  },
+  "ScimGetUserList": {
+    "type": "object",
+    "properties": {
+      "schemas": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+        }
+      },
+      "totalResults": {
+        "type": "integer",
+        "description": "All users in the account.",
+        "example": 10
+      },
+      "itemsPerPage": {
+        "type": "integer",
+        "description": "Count parameter value provided in the request query param",
+        "example": 10
+      },
+      "startIndex": {
+        "type": "integer",
+        "description": "Start index provided in the request query param",
+        "example": 1
+      },
+      "Resources": {
+        "type": "array",
+        "items": {
+          "$ref": "#/ScimGetUser"
+        }
+      }
+    }
+  },
+  "ScimPostUser": {
+    "required": [
+      "emails",
+      "name"
+    ],
+    "type": "object",
+    "properties": {
+      "emails": {
+        "type": "array",
+        "description": "If multiple email objects are provided in request body, the one with \"primary\":true will be user's Ziflow email. If \"primary\":true is not present, then the first email in the array will be taken.",
+        "items": {
+          "$ref": "#/ScimEmail"
+        }
+      },
+      "name": {
+        "$ref": "#/ScimName"
+      },
+      "customAttributes": {
+        "$ref": "#/ScimRole"
+      }
+    }
+  },
+  "ScimPutUser": {
+    "type": "object",
+    "properties": {
+      "schemas": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "example": "urn:ietf:params:scim:schemas:core:2.0:User"
+        }
+      },
+      "name": {
+        "$ref": "#/ScimName"
+      },
+      "customAttributes": {
+        "$ref": "#/ScimRole"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "ScimMeta": {
+    "type": "object",
+    "properties": {
+      "resourceType": {
+        "type": "string",
+        "example": "User"
+      },
+      "location": {
+        "type": "string",
+        "example": "http://api.ziflow.io/v1/scim/v2/users/29737eb7-03e4-4253-9d21-448be875c333"
+      },
+      "created": {
+        "type": "string",
+        "description": "Date and time in format YYYY-MM-DDTHH:mm:ss.SSS",
+        "example": "2021-12-09T07:34:23.214Z"
+      }
+    }
+  },
+  "ScimEmail": {
+    "required": [
+      "value"
+    ],
+    "type": "object",
+    "properties": {
+      "primary": {
+        "type": "boolean",
+        "example": true,
+        "default": true
+      },
+      "value": {
+        "type": "string",
+        "description": "User email",
+        "example": "name@domain.com"
+      }
+    }
+  },
+  "ScimName": {
+    "type": "object",
+    "properties": {
+      "familyName": {
+        "type": "string",
+        "example": "Smith"
+      },
+      "givenName": {
+        "type": "string",
+        "example": "John"
+      }
+    }
+  },
+  "ScimRole": {
+    "type": "object",
+    "properties": {
+      "role": {
+        "type": "string",
+        "example": "ZIFLOW_USER, ZIFLOW_BILLING_ADMIN, ZIFLOW_MANAGER, ZIFLOW_ADMIN",
+        "enum": [
+          "ZIFLOW_ADMIN",
+          "ZIFLOW_BILLING_ADMIN",
+          "ZIFLOW_MANAGER",
+          "ZIFLOW_USER",
+          "ZIFLOW_LITE_USER"
+        ]
+      }
+    }
+  }
+}

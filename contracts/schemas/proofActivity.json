@@ -1,0 +1,860 @@
+{
+  "ActivityLog": {
+    "type": "object",
+    "properties": {
+      "activities": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Activity"
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    },
+    "example": {
+      "activities": [
+        {
+          "id": "9dcc68be-32a8-4279-aebc-f994ab5010d7",
+          "type": "comment_resolved",
+          "content": {
+            "content": "This is a regular comment",
+            "sequence": "1.0",
+            "comment_id": "340dd76b-6ffe-435d-b455-7c9e6cc025c2",
+            "private_comment": false
+          },
+          "action_maker": {
+            "contact_id": "8fcaa0ef-3dcc-4f52-bc0e-dd187c4ded0c"
+          },
+          "created_date": "2023-05-13T05:03:54.000Z"
+        },
+        {
+          "id": "7abc45de-21a7-3268-bebc-e883ab4010d6",
+          "type": "comment_labeled",
+          "content": {
+            "from": {
+              "content": "Original comment text",
+              "private_comment": false
+            },
+            "to": {
+              "content": "Edited comment text",
+              "private_comment": true
+            },
+            "comment_id": "450ee87c-7ffe-536e-c566-8d0f7dd136d3",
+            "new_attachments": [
+              {
+                "file_id": "a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67898",
+                "name": "attachment1.pdf"
+              }
+            ],
+            "removed_attachments": [],
+            "removed_labels": [],
+            "new_labels": [
+              {
+                "label_id": "a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890",
+                "label": "Important"
+              }
+            ]
+          },
+          "action_maker": {
+            "contact_id": "9edbb0ef-4ecc-5f63-cd0e-ee298d5ded1d"
+          },
+          "created_date": "2023-05-13T06:15:22.000Z"
+        },
+        {
+          "id": "6bcd34ef-10a6-2157-adbc-d772ba3909c5",
+          "type": "comment_reaction_added",
+          "content": {
+            "reviewer": {
+              "id": "3609b498-c1ef-4c40-a185-293bf1cd2e8e"
+            },
+            "sequence": "2.0",
+            "comment_id": "560ff98d-8ffe-647f-d677-9e1f8ee247e4",
+            "private_comment": false,
+            "reviewer_id": "7cdaa0ef-2bcc-3e41-ab0d-cc187c3cec0b",
+            "reaction_type": "like"
+          },
+          "action_maker": {
+            "contact_id": "7cdaa0ef-2bcc-3e41-ab0d-cc187c3cec0b"
+          },
+          "created_date": "2023-05-13T07:30:45.000Z"
+        },
+        {
+          "id": "5cde23fg-09a5-1046-9cab-c661a92808b4",
+          "type": "comment_added",
+          "content": {
+            "content": "Comment added to a review group",
+            "stage": {
+              "id": "5cde23fg-09a5-1046-9cab-c661a92808b4",
+              "name": "Stage 0"
+            },
+            "reviewer": {
+              "id": "5cde23fg-09a5-1046-9cab-c661a92808b4"
+            },
+            "sequence": "3.0",
+            "comment_id": "5cde23fg-09a5-1046-9cab-c661a92808b4",
+            "private_comment": false
+          },
+          "action_maker": {
+            "contact_id": "6bcaa0ef-1acc-2d30-9a0c-bb076b2cdb0a"
+          },
+          "created_date": "2023-05-13T08:45:10.000Z"
+        },
+        {
+          "id": "fd566fdd-35ac-4ada-860f-3dc3bdc8b13b",
+          "type": "proof_status_changed",
+          "content": null,
+          "action_maker": null,
+          "created_date": "2025-05-20T06:14:03.000Z"
+        },
+        {
+          "id": "166e932c-f38a-46ad-9d18-104148494419",
+          "type": "create_new_proof",
+          "content": null,
+          "action_maker": {
+            "contact_id": "f3c03256-8002-4c47-a4b2-d05e5ee99818"
+          },
+          "created_date": "2025-05-20T06:13:53.000Z"
+        },
+        {
+          "id": "4fd213f8-b06b-4ff7-9685-02bc6e0eda40",
+          "type": "proof_opened_first_time_by_reviewer",
+          "content": {
+            "reviewer": {
+              "id": "e471baf3-36e0-4dc8-a04d-f95bd752817f"
+            }
+          },
+          "action_maker": {
+            "contact_id": "8120a23c-3f82-4466-841f-f19926d5478f"
+          },
+          "created_date": "2025-06-05T11:35:46.000Z"
+        },
+        {
+          "id": "1319f35e-a1b5-480f-8669-aa2509319f86",
+          "type": "reviewer_added",
+          "content": {
+            "stage": {
+              "id": "aa365cc8-c82c-49cf-b219-28c3cbceb6f1",
+              "name": "Stage 1"
+            },
+            "reviewers": [
+              {
+                "id": "9199a2a9-c9e7-4a6f-b9ad-0e6d5324d132",
+                "contact": {
+                  "email": "name@domain.com"
+                }
+              }
+            ]
+          },
+          "action_maker": {
+            "contact_id": "2bc38ae6-2133-44cd-a609-602af7037e9d"
+          },
+          "created_date": "2025-06-05T09:57:31.000Z"
+        },
+        {
+          "id": "603b2c88-f57f-48b8-8f12-ff3723dd6e75",
+          "type": "change_deadline_date",
+          "content": {
+            "from": "2025-06-06T11:23:00.000Z",
+            "to": "2025-06-04T22:05:00.000Z",
+            "stage": {
+              "id": "b740b5e3-d0e9-423e-b5c0-c93cb76a1ca4",
+              "name": "Stage 1"
+            }
+          },
+          "action_maker": {
+            "contact_id": "f2e287cf-9186-4fbf-aef6-64ab3d29ef7c"
+          },
+          "created_date": "2025-06-05T10:03:54.000Z"
+        },
+        {
+          "id": "c90af6c9-8f38-4af2-9077-5393f32d138f",
+          "type": "proof_folder_updated",
+          "content": {
+            "from": "/folder 1",
+            "to": "/folder 2"
+          },
+          "action_maker": {
+            "contact_id": "f0193b07-2fff-4eaf-9afe-cf07781c835d"
+          },
+          "created_date": "2025-06-05T10:00:15.000Z"
+        },
+        {
+          "id": "9ddc98ad-a4b2-4e90-a150-575135204444",
+          "type": "user_submitted_decision",
+          "content": {
+            "from": "PENDING",
+            "to": "APPROVED_WITH_CHANGES",
+            "stage": {
+              "id": "cdfad799-1998-403f-9e73-c91f1c5f9342",
+              "name": "Stage 1"
+            },
+            "reviewer": {
+              "id": "5d328a21-f837-4cf0-94ba-1bb8aed4f0c8",
+              "contact": {
+                "email": "name@domain.com"
+              }
+            }
+          },
+          "action_maker": {
+            "contact_id": "41fd54dd-11db-43b8-a7b1-06baae7ef2fe"
+          },
+          "created_date": "2025-06-05T10:02:58.000Z"
+        },
+        {
+          "id": "20fd1d26-b570-441d-91c9-d3ad962f9b8b",
+          "type": "final_decision_calculated",
+          "content": {
+            "to": "APPROVED_WITH_CHANGES"
+          },
+          "action_maker": null,
+          "created_date": "2025-06-05T10:02:58.000Z"
+        },
+        {
+          "id": "7b7d1cb1-ebc7-48fc-9fb2-60ac3789c699",
+          "type": "review_group_decision_calculated",
+          "content": {
+            "to": "APPROVED_WITH_CHANGES",
+            "stage": {
+              "id": "8917712e-e261-4e2e-81b9-5f7cd72e9e6c",
+              "name": "Stage 1"
+            }
+          },
+          "action_maker": null,
+          "created_date": "2025-06-05T10:02:58.000Z"
+        },
+        {
+          "id": "5b6d88f3-38f5-4536-ab71-7aa96fcd1fdb",
+          "type": "passed_deadline_date",
+          "content": {
+            "date": "2025-05-16T22:30:00.000Z",
+            "stage": {
+              "name": "Stage 1"
+            }
+          },
+          "action_maker": null,
+          "created_date": "2025-05-16T22:30:01.000Z"
+        },
+        {
+          "id": "73a1d4c2-6e4a-4403-a99f-cb0eca134a74",
+          "type": "reviewer_notification_changed",
+          "content": {
+            "from": "ALL_ACTIVITY",
+            "to": "DAILY_SUMMARY",
+            "reviewer": {
+              "contact": {
+                "email": "name@domain.com"
+              }
+            }
+          },
+          "action_maker": {
+            "contact_id": "041ce3bb-7935-4b70-a5e8-e8a041c5fbe9"
+          },
+          "created_date": "2025-06-04T06:51:20.000Z"
+        },
+        {
+          "id": "8bf72e7d-6e97-4e33-ab0e-fffa0b8ff4e8",
+          "type": "user_finished_review",
+          "content": {
+            "to": "COMPLETED",
+            "stage": {
+              "id": "63eaec95-9536-49bc-8b00-f597ad630582",
+              "name": "Stage 1"
+            },
+            "reviewer": {
+              "id": "bc398de6-d9a3-4625-a156-3417507f83dc",
+              "contact": {
+                "email": "name@domain.com"
+              }
+            }
+          },
+          "action_maker": {
+            "contact_id": "81d98efa-14c6-4b73-b31a-c4ce58afe0ba"
+          },
+          "created_date": "2025-06-05T11:42:26.000Z"
+        },
+        {
+          "id": "2989b785-3c9f-4a5c-b8af-c09dd9590cf2",
+          "type": "lock_stage",
+          "content": {
+            "stages": [
+              {
+                "id": "0a8a2695-546a-4048-b3f0-86c1fd3ca143",
+                "name": "Stage 1"
+              }
+            ]
+          },
+          "action_maker": {
+            "contact_id": "7162c0dd-f239-478f-9a82-d802cb1195e4"
+          },
+          "created_date": "2025-06-05T11:53:47.000Z"
+        },
+        {
+          "id": "070630d5-5900-421e-a5f8-e930d9fdd735",
+          "type": "proof_deleted_with_folder_deleted",
+          "content": {
+            "folder": {
+              "id": "71e1278f-44fd-4113-b0a5-48d84a33d65b",
+              "name": "Folder name"
+            }
+          },
+          "action_maker": {
+            "contact_id": "a0a2747f-c10f-474e-9cd8-368459fe5eba"
+          },
+          "created_date": "2025-06-05T11:56:45.000Z"
+        },
+        {
+          "id": "0f34dd40-c329-4e06-b695-4c94d7a509ef",
+          "type": "workflow_appended",
+          "content": {
+            "to": "Template name"
+          },
+          "action_maker": {
+            "contact_id": "300d13fd-1793-4eac-acaa-7b807fa616bd"
+          },
+          "created_date": "2025-06-05T12:01:47.000Z"
+        },
+        {
+          "id": "7c7f0b55-0a34-4fc7-a009-798051a22b61",
+          "type": "brief_changed",
+          "content": {
+            "changes": [
+              {
+                "type": "ATTACHMENT",
+                "from": "",
+                "to": "attachment.jpeg"
+              }
+            ]
+          },
+          "action_maker": {
+            "contact_id": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+          },
+          "created_date": "2025-06-04T08:35:31.000Z"
+        },
+        {
+          "id": "7c7f0b55-0a34-4fc7-a009-798051a22b61",
+          "type": "brief_changed",
+          "content": {
+            "changes": [
+              {
+                "type": "CONTENT",
+                "from": "Brief content",
+                "to": "New Brief content"
+              }
+            ]
+          },
+          "action_maker": {
+            "contact_id": "7c7f0b55-0a34-4fc7-a009-798051a22b61"
+          },
+          "created_date": "2025-06-04T08:48:54.000Z"
+        }
+      ],
+      "count": 21,
+      "page": 1,
+      "has_more": false
+    }
+  },
+  "Activity": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Activity entry ID",
+        "example": "8c265dc2-654d-4f10-99d6-b3e82417da70"
+      },
+      "type": {
+        "type": "string",
+        "description": "Action type",
+        "example": "reviewer_removed"
+      },
+      "created_date": {
+        "type": "string",
+        "format": "date-time",
+        "description": "DateTime in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2025-01-01T10:55:18.478Z"
+      },
+      "action_maker": {
+        "type": "object",
+        "nullable": true,
+        "description": "ID of the contact who performed the action or null when it was performed by the system ex. automatic archiving",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "8c265dc2-654d-4f10-99d6-b3e82417da70"
+          }
+        }
+      },
+      "content": {
+        "type": "array",
+        "description": "Array of activity content. It can have different objects and structures depending on the action type.",
+        "nullable": true,
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/ProofChanged"
+            },
+            {
+              "$ref": "#/ProofPropertiesChange"
+            },
+            {
+              "$ref": "#/ReviewerAction"
+            },
+            {
+              "$ref": "#/StageAction"
+            },
+            {
+              "$ref": "#/ProofOpened"
+            },
+            {
+              "$ref": "#/PassedDeadlineDate"
+            },
+            {
+              "$ref": "#/ProofDeletedWithFolder"
+            },
+            {
+              "$ref": "#/Brief"
+            },
+            {
+              "$ref": "#/CommentAdded"
+            },
+            {
+              "$ref": "#/Comment"
+            },
+            {
+              "$ref": "#/CommentReaction"
+            },
+            {
+              "$ref": "#/CommentEdited"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "CommentEdited": {
+    "title": "Comment edited",
+    "type": "object",
+    "description": "Model representing an edited activity content in a proof",
+    "properties": {
+      "from": {
+        "$ref": "#/FromTo",
+        "description": "The original content before editing"
+      },
+      "to": {
+        "$ref": "#/FromTo",
+        "description": "The new content after editing"
+      },
+      "comment_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Identifier of the comment that was edited"
+      },
+      "new_attachments": {
+        "type": "array",
+        "description": "List of attachments that were added during the edit",
+        "items": {
+          "$ref": "#/Attachment"
+        }
+      },
+      "removed_attachments": {
+        "type": "array",
+        "description": "List of attachments that were removed during the edit",
+        "items": {
+          "$ref": "#/Attachment"
+        }
+      },
+      "removed_labels": {
+        "type": "array",
+        "description": "List of labels that were removed during the edit",
+        "items": {
+          "$ref": "#/Label"
+        }
+      },
+      "new_labels": {
+        "type": "array",
+        "description": "List of labels that were added during the edit",
+        "items": {
+          "$ref": "#/Label"
+        }
+      }
+    },
+    "required": [
+      "from",
+      "to",
+      "comment_id",
+      "new_attachments",
+      "removed_attachments",
+      "removed_labels",
+      "new_labels",
+      "private_comment"
+    ]
+  },
+  "FromTo": {
+    "type": "object",
+    "description": "Represents content before or after an edit",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "The text content"
+      },
+      "private_comment": {
+        "type": "boolean",
+        "description": "Indicates if the comment is private"
+      }
+    }
+  },
+  "Label": {
+    "type": "object",
+    "description": "Represents a label that can be applied to comments",
+    "properties": {
+      "label_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier for the label"
+      },
+      "label": {
+        "type": "string",
+        "description": "Display text of the label"
+      }
+    }
+  },
+  "Attachment": {
+    "type": "object",
+    "description": "Represents an attachment",
+    "properties": {
+      "file_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier for the attachment file"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the attachment file"
+      }
+    }
+  },
+  "CommentAdded": {
+    "title": "Comment added",
+    "allOf": [
+      {
+        "$ref": "#/Comment"
+      },
+      {
+        "type": "object",
+        "description": "Model representing added content in a proof activity",
+        "properties": {
+          "stage": {
+            "$ref": "#/StageReference"
+          },
+          "reviewer": {
+            "type": "object",
+            "description": "Reference to a reviewer",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Reviewer ID"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "sequence",
+          "comment_id",
+          "private_comment"
+        ]
+      }
+    ]
+  },
+  "CommentReaction": {
+    "title": "Comment reaction",
+    "allOf": [
+      {
+        "$ref": "#/Comment"
+      },
+      {
+        "type": "object",
+        "description": "Model representing a reaction to a comment in a proof activity",
+        "properties": {
+          "reviewer": {
+            "$ref": "#/ReviewerReference",
+            "description": "Reference to the reviewer who reacted to the comment"
+          },
+          "reaction_type": {
+            "$ref": "./comments.json#/ReactionType",
+            "description": "The type of reaction"
+          }
+        },
+        "required": [
+          "reviewer",
+          "reaction_type"
+        ]
+      }
+    ]
+  },
+  "Sequence": {
+    "type": "number",
+    "format": "double",
+    "description": "Sequence number for ordering. First part represents comment number, second reply number. For example 1.0 represents first comment, 1.1 first reply to first comment."
+  },
+  "Comment": {
+    "type": "object",
+    "description": "Model representing a comment in a proof activity",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "The text content of the comment"
+      },
+      "sequence": {
+        "$ref": "#/Sequence"
+      },
+      "comment_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier for the comment"
+      },
+      "private_comment": {
+        "type": "boolean",
+        "description": "Indicates if the comment is private"
+      }
+    },
+    "required": [
+      "sequence",
+      "comment_id",
+      "private_comment"
+    ]
+  },
+  "ProofPropertiesChange": {
+    "title": "Proof properties changed",
+    "properties": {
+      "property": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the property"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the property"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of property values"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "values"
+        ]
+      }
+    }
+  },
+  "ProofChanged": {
+    "title": "Proof change",
+    "type": "object",
+    "description": "Only guaranteed field is `to`. All other fields are optional and may appear depending on the activity type.",
+    "properties": {
+      "from": {
+        "type": "string",
+        "description": "Previous value"
+      },
+      "to": {
+        "type": "string",
+        "description": "Change value"
+      },
+      "stage": {
+        "$ref": "#/StageReference"
+      },
+      "reviewer": {
+        "$ref": "#/ReviewerReference"
+      }
+    },
+    "required": [
+      "to"
+    ]
+  },
+  "ProofOpened": {
+    "title": "Proof opened",
+    "type": "object",
+    "description": "Model representing content for proof_opened_first_time_by_reviewer activity",
+    "properties": {
+      "reviewer": {
+        "$ref": "#/ReviewerReference"
+      }
+    }
+  },
+  "ReviewerAction": {
+    "title": "Proof reviewers",
+    "type": "object",
+    "description": "Model representing content for reviewer_added activity",
+    "properties": {
+      "stage": {
+        "$ref": "#/StageReference"
+      },
+      "reviewers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/ReviewerReference"
+        }
+      }
+    }
+  },
+  "PassedDeadlineDate": {
+    "title": "Passed deadline date",
+    "type": "object",
+    "description": "Model representing content for passed_deadline_date activity",
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date when deadline was passed"
+      },
+      "stage": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Stage name"
+          }
+        }
+      }
+    },
+    "required": [
+      "date"
+    ]
+  },
+  "StageAction": {
+    "title": "Stage action",
+    "type": "object",
+    "description": "Model representing content for lock_stage activity",
+    "properties": {
+      "stages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/StageReference"
+        }
+      }
+    }
+  },
+  "ProofDeletedWithFolder": {
+    "title": "Proof deleted with folder deleted",
+    "type": "object",
+    "description": "Model representing content for proof_deleted_with_folder_deleted activity",
+    "properties": {
+      "folder": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Folder ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Folder name"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    }
+  },
+  "Brief": {
+    "title": "Brief changes",
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ATTACHMENT",
+                "CONTENT"
+              ],
+              "description": "Type of change (e.g., ATTACHMENT, CONTENT)"
+            },
+            "from": {
+              "type": "string",
+              "description": "Previous value"
+            },
+            "to": {
+              "type": "string",
+              "description": "New value"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ]
+        },
+        "description": "List of changes in the brief"
+      }
+    },
+    "required": [
+      "changes"
+    ]
+  },
+  "StageReference": {
+    "type": "object",
+    "description": "Reference to a stage",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Stage ID"
+      },
+      "name": {
+        "type": "string",
+        "description": "Stage name"
+      }
+    }
+  },
+  "ReviewerReference": {
+    "type": "object",
+    "description": "Reference to a reviewer",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Reviewer ID"
+      },
+      "contact": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Reviewer email"
+          }
+        }
+      }
+    }
+  }
+}

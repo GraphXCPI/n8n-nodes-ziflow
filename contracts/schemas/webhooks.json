@@ -1,0 +1,315 @@
+{
+  "WebhookEvent": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_id": {
+                "type": "string",
+                "example": "48219ea8-5b74-4c50-9dc2-11b01d218fbd"
+              },
+              "webhook_id": {
+                "type": "string",
+                "example": "d8bb19a0-198c-4ec8-b569-c4166bf37ef2"
+              },
+              "contact": {
+                "$ref": "./people.json#/Contact"
+              },
+              "event_type": {
+                "type": "string",
+                "example": "proof"
+              },
+              "proof_event": {
+                "type": "object",
+                "properties": {
+                  "proof_id": {
+                    "type": "string",
+                    "example": "35b26dd9-4e8c-4fc5-a9ec-c68c8fb2e086"
+                  },
+                  "version_previous_id": {
+                    "type": "string",
+                    "example": "79b26dd9-6e8c-4fc5-bg9e-c68c8fb4g254"
+                  },
+                  "action": {
+                    "type": "string",
+                    "example": "comment",
+                    "enum": [
+                      "created",
+                      "updated",
+                      "processed",
+                      "failed",
+                      "comment",
+                      "decision",
+                      "status",
+                      "deleted",
+                      "opened"
+                    ]
+                  },
+                  "pass_through_value": {
+                    "type": "string",
+                    "example": "1f1782e1"
+                  },
+                  "comment_event": {
+                    "type": "object",
+                    "properties": {
+                      "comment_id": {
+                        "type": "string",
+                        "example": "e92a3091-d5d0-4d89-89bf-3b93a468bf97"
+                      },
+                      "parent_id": {
+                        "type": "string",
+                        "example": null
+                      },
+                      "action": {
+                        "type": "string",
+                        "example": "created",
+                        "enum": [
+                          "created",
+                          "changed"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "example": "Comment text"
+                      },
+                      "like": {
+                        "type": "boolean",
+                        "nullable": true,
+                        "example": false
+                      }
+                    },
+                    "nullable": true
+                  },
+                  "decision_event": {
+                    "type": "object",
+                    "properties": {
+                      "reviewer_id": {
+                        "$ref": "./reviewers.json#/ReviewerId"
+                      },
+                      "decision": {
+                        "type": "string",
+                        "example": "changes_required",
+                        "enum": [
+                          "approved",
+                          "approved_with_changes",
+                          "changes_required",
+                          "not_relevant",
+                          "pending"
+                        ]
+                      }
+                    },
+                    "nullable": true
+                  },
+                  "status_event": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "approved",
+                        "enum": [
+                          "changes_required",
+                          "approved_with_changes",
+                          "approved",
+                          "not_relevant"
+                        ]
+                      }
+                    },
+                    "nullable": true
+                  },
+                  "opened_event": {
+                    "type": "object",
+                    "properties": {
+                      "reviewer_id": {
+                        "$ref": "./reviewers.json#/ReviewerId"
+                      }
+                    },
+                    "nullable": true
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+                    "example": "2018-06-13T04:50:35.521Z"
+                  },
+                  "attempt_number": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "attempt_at": {
+                    "type": "string",
+                    "example": "2018-06-13T04:50:35.664Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "WebhookSubscription": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "499871d0-d05b-446e-a703-38d767adaae4"
+      },
+      "name": {
+        "type": "string",
+        "example": "Subscription name"
+      },
+      "target": {
+        "type": "string",
+        "example": "https://yourpage.com"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "webhook_signature_key": {
+        "type": "string",
+        "description": "Key is used to calculate SHA-256 signature passed in webhook header \"x-ziflow-signature\" for each event. Algorithm and example can be found on <a href=\"https://help.ziflow.com/hc/en-us/articles/30725068740244-Webhooks\" target=\"_blank\" rel=\"noopener noreferrer\">Help Page</a>",
+        "nullable": true,
+        "example": "539b1f11-cf33-493f-9195-20ba22fe3d1e"
+      },
+      "subscription_types": {
+        "$ref": "#/SubTypes"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-05-13T08:43:37.142Z"
+      }
+    }
+  },
+  "GetWebhookSubscriptions": {
+    "type": "array",
+    "items": {
+      "$ref": "#/WebhookSubscription"
+    }
+  },
+  "SubTypes": {
+    "type": "object",
+    "properties": {
+      "proof": {
+        "type": "object",
+        "properties": {
+          "all": {
+            "type": "boolean",
+            "example": true
+          },
+          "created": {
+            "type": "boolean",
+            "example": true
+          },
+          "processed": {
+            "type": "boolean",
+            "example": true
+          },
+          "changed": {
+            "type": "boolean",
+            "example": true
+          },
+          "deleted": {
+            "type": "boolean",
+            "example": true
+          },
+          "restored": {
+            "type": "boolean",
+            "example": true
+          },
+          "status_change": {
+            "type": "boolean",
+            "example": true
+          },
+          "comment_reaction": {
+            "type": "boolean",
+            "example": true
+          },
+          "comment": {
+            "type": "boolean",
+            "example": true
+          },
+          "decision": {
+            "type": "boolean",
+            "example": true
+          },
+          "mentions": {
+            "type": "boolean",
+            "example": true
+          },
+          "complete_review": {
+            "type": "boolean",
+            "example": true
+          },
+          "first_opened": {
+            "type": "boolean",
+            "example": true
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "Export proof's comments to pdf.",
+            "example": true
+          },
+          "stage_started": {
+            "type": "boolean",
+            "example": true
+          },
+          "stage_locked": {
+            "type": "boolean",
+            "example": true
+          },
+          "shared": {
+            "type": "boolean",
+            "example": true
+          },
+          "stage_deadline_passed": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      }
+    }
+  },
+  "PostWebhookSubscription": {
+    "required": [
+      "name",
+      "subscription_types",
+      "target"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Subscription name"
+      },
+      "target": {
+        "type": "string",
+        "example": "https://yourpage.com"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "subscription_types": {
+        "$ref": "#/SubTypes"
+      },
+      "webhook_signature_key": {
+        "type": "string",
+        "description": "Key is used to calculate SHA-256 signature passed in webhook header \"x-ziflow-signature\" for each event. You can either use a key generated by Ziflow or provide your own. It should be max 255 chars, alphanumerical with \"-\" and \" \\ \". Algorithm and example can be found on <a href=\"https://help.ziflow.com/hc/en-us/articles/30725068740244-Webhooks\" target=\"_blank\" rel=\"noopener noreferrer\">Help Page</a>",
+        "example": "539b1f11-cf33-493f-9195-20ba22fe3d1e"
+      },
+      "generate_signature_key": {
+        "type": "boolean",
+        "description": "Defines if \"webhook_signature_key\" should be generated by Ziflow or not. When set to false and value is not provided, signature won't be calculated and passed in request's header. If true, Ziflow will generate the key which will be used to calculate signature. If you want to use your own key, this field should be set to false. If you set value to true and pass your own key, value will be ignored and generated by Ziflow.",
+        "example": true,
+        "default": false
+      }
+    }
+  }
+}

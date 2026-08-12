@@ -1,0 +1,272 @@
+{
+  "PostIntegrationProperties": {
+    "type": "array",
+    "items": {
+      "$ref": "#/PostGroup"
+    },
+    "example": {
+      "$ref": "#/PostExample"
+    }
+  },
+  "PostGroup": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string"
+      },
+      "property_values": {
+        "type": "array",
+        "items": {
+          "$ref": "#/IntegrationPropertyItem"
+        }
+      },
+      "labels": {
+        "type": "array",
+        "description": "Secondary Item id",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "PutIntegrationProperties": {
+    "type": "array",
+    "items": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of existing Integration Property Group"
+            }
+          }
+        },
+        {
+          "$ref": "#/PostGroup"
+        }
+      ]
+    },
+    "example": {
+      "$ref": "#/PutExample"
+    }
+  },
+  "GetIntegrationProperties": {
+    "type": "object",
+    "properties": {
+      "integration_properties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/ProofIntegrationProperties"
+        },
+        "example": {
+          "$ref": "#/GetExample"
+        }
+      }
+    }
+  },
+  "ProofIntegrationProperties": {
+    "type": "object",
+    "properties": {
+      "application_name": {
+        "type": "string"
+      },
+      "application_key": {
+        "type": "string"
+      },
+      "groups": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of integration property group assigned to proof"
+            },
+            "properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "labels": {
+              "type": "array",
+              "description": "Secondary Item id",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "IntegrationPropertyItem": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "description": "Value can be obtained from [Get app properties](#tag/INTEGRATIONS/paths/~1integrations~1{application}~1property-groups~1{key}~1properties/get)"
+      },
+      "value": {
+        "type": "string"
+      }
+    }
+  },
+  "GetExample": [
+    {
+      "application_name": "monday.com",
+      "application_key": "MONDAY",
+      "groups": [
+        {
+          "name": "Monday.com item details",
+          "key": "MONDAY_WORKSPACE_ID_BOARD_ID_ITEM_ID",
+          "id": "690908c4-1f85-4e23-ae58-30077674c354",
+          "properties": [
+            {
+              "key": "MONDAY_BOARD_ID",
+              "name": "Board",
+              "value": "123456789"
+            },
+            {
+              "key": "MONDAY_ITEM_ID",
+              "name": "Item",
+              "value": "123456789"
+            }
+          ],
+          "labels": [
+            "Secondary Item Id"
+          ]
+        }
+      ]
+    },
+    {
+      "application_name": "Asana",
+      "application_key": "ASANA",
+      "groups": [
+        {
+          "name": "Asana task details",
+          "key": "ASANA_WORKSPACE_ID_PROJECT_ID_TASK_ID",
+          "id": "d6d620e4-10f4-4df1-9eba-8731a3ee8243",
+          "properties": [
+            {
+              "key": "ASANA_WORKSPACE_ID",
+              "name": "Workspace",
+              "value": "1234567890123"
+            },
+            {
+              "key": "ASANA_PROJECT_ID",
+              "name": "Project",
+              "value": "1234567890123"
+            },
+            {
+              "key": "ASANA_TASK_ID",
+              "name": "Task",
+              "value": "1234567890123"
+            }
+          ],
+          "labels": [
+            "Secondary Item Id"
+          ]
+        }
+      ]
+    }
+  ],
+  "PostExample": [
+    {
+      "key": "MONDAY_WORKSPACE_ID_BOARD_ID_ITEM_ID",
+      "property_values": [
+        {
+          "key": "MONDAY_BOARD_ID",
+          "value": "123456789"
+        },
+        {
+          "key": "MONDAY_ITEM_ID",
+          "value": "123456789"
+        }
+      ],
+      "labels": [
+        "Secondary Item Id"
+      ]
+    },
+    {
+      "key": "ASANA_WORKSPACE_ID_PROJECT_ID_TASK_ID",
+      "property_values": [
+        {
+          "key": "ASANA_WORKSPACE_ID",
+          "value": "1234567890123"
+        },
+        {
+          "key": "ASANA_PROJECT_ID",
+          "value": "1234567890123"
+        },
+        {
+          "key": "ASANA_TASK_ID",
+          "value": "1234567890123"
+        }
+      ],
+      "labels": [
+        "Secondary Item Id"
+      ]
+    }
+  ],
+  "PutExample": [
+    {
+      "id": "690908c4-1f85-4e23-ae58-30077674123",
+      "key": "MONDAY_WORKSPACE_ID_BOARD_ID_ITEM_ID",
+      "property_values": [
+        {
+          "key": "MONDAY_BOARD_ID",
+          "value": "123456789"
+        },
+        {
+          "key": "MONDAY_ITEM_ID",
+          "value": "123456789"
+        }
+      ],
+      "labels": [
+        "Secondary Item Id"
+      ]
+    },
+    {
+      "id": "690908c4-1f85-4e23-ae58-300776741234",
+      "key": "ASANA_WORKSPACE_ID_PROJECT_ID_TASK_ID",
+      "property_values": [
+        {
+          "key": "ASANA_WORKSPACE_ID",
+          "value": "1234567890123"
+        },
+        {
+          "key": "ASANA_PROJECT_ID",
+          "value": "1234567890123"
+        },
+        {
+          "key": "ASANA_TASK_ID",
+          "value": "1234567890123"
+        }
+      ],
+      "labels": [
+        "Secondary Item Id"
+      ]
+    }
+  ]
+}

@@ -22,6 +22,10 @@ The npm package payload is `dist/`. n8n discovers this node through the `n8n` ma
 | `npm run build` | Build the package with the official n8n node tool. |
 | `npm run dev` | Watch TypeScript compilation when available. |
 | `npm run clean` | Remove `dist/`. Rebuild before testing or committing. |
+| `npm run contract:update` | Refresh the checked-in official OpenAPI and schema snapshots, then regenerate native operation metadata. |
+| `npm test` | Build and verify 104/104 API mapping, native controls, multiple items, and saved JSON workflow compatibility. |
+| `npm run lint` | Run the official n8n community-node lint rules. |
+| `npm audit --omit=dev --omit=peer` | Verify the published runtime tree has no known vulnerabilities. |
 | `npm run public:export -- --clean` | Generate the sanitized public customer package export. |
 | `npm run public:scan` | Scan the public export for private paths, emails, repos, and secrets. |
 | `npm run prepublishOnly` | npm publish guard. |
@@ -98,7 +102,7 @@ Current saved workflow export observation: active ZiFlow workflows use the origi
 ## Release Checklist
 
 1. Understand `git status --short --branch`; do not overwrite unrelated local changes.
-2. Run `npm run build`.
+2. Run `npm ci`, `npm test`, `npm run lint`, `npm audit --omit=dev --omit=peer`, and `npm pack --dry-run`.
 3. Include matching `dist/` changes for runtime source changes.
 4. Update README and docs for resource, operation, build, or compatibility changes.
 5. Preserve node name, credential name, resource values, operation values, parameter names, and declared versions unless there is an explicit workflow migration.

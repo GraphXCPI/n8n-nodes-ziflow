@@ -1,0 +1,287 @@
+{
+  "GetCustomProperties": {
+    "type": "array",
+    "items": {
+      "$ref": "#/GetPropertyGroup"
+    }
+  },
+  "GetPropertyGroup": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Property Group ID",
+        "example": "8ffc2738-c888-4432-8f0a-72d7081d1955"
+      },
+      "name": {
+        "type": "string",
+        "description": "Property Group name",
+        "example": "Property group"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Order of Property Groups starting from 0",
+        "example": 1
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Creation date in format YYYY-MM-DDTHH:mm:ss.SSSZ in UTC timezone",
+        "example": "2018-10-25T07:46:12.941Z"
+      },
+      "properties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetProperty"
+        }
+      }
+    }
+  },
+  "GetProperty": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Property ID",
+        "example": "8ffc2738-c888-4432-8f0a-72d7081d1955"
+      },
+      "name": {
+        "type": "string",
+        "description": "Property name",
+        "example": "My property"
+      },
+      "group_id": {
+        "type": "string",
+        "description": "ID of property group",
+        "example": "8ffc2738-c888-4432-8f0a-72d7081d1955"
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Order of properties in the group, starting from 0",
+        "example": 1
+      },
+      "hint": {
+        "type": "string",
+        "description": "Property hint",
+        "example": "Hint to fill property value"
+      },
+      "mandatory": {
+        "type": "boolean",
+        "example": false
+      },
+      "visible": {
+        "type": "boolean",
+        "example": true
+      },
+      "created_by": {
+        "$ref": "./people.json#/Contact"
+      },
+      "field_type": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Date type is returned in format YYYY-MM-DD \n \n User property is defined by user email \n \n Number property is returned as string.",
+            "example": "radio",
+            "enum": [
+              "text",
+              "textarea",
+              "number",
+              "checkbox",
+              "radio",
+              "date",
+              "list",
+              "user",
+              "multi_select_list"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "description": "Array contains elements only for types: checkbox, radio and list. In other cases it is empty.",
+            "items": {
+              "$ref": "#/GetPropertyOptions"
+            }
+          },
+          "default_values": {
+            "type": "string",
+            "description": "Default values are available only for types: text, textarea, number, date and user",
+            "example": "Sample value for text property"
+          },
+          "default_color": {
+            "type": "string",
+            "description": "Color is returned only ofr mutli_select_list property type",
+            "example": "#df17e6"
+          },
+          "allow_new_values": {
+            "type": "boolean",
+            "description": "True value can be returned only for multi_select_list property type",
+            "example": true,
+            "default": false
+          },
+          "include_in_search": {
+            "type": "boolean",
+            "description": "True value can be returned only for multi_select_list property type",
+            "example": true,
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "GetPropertyOptions": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Option ID",
+        "example": "7fcc1d7a-014f-497b-bb48-4a2f0f730d5d"
+      },
+      "value": {
+        "type": "string",
+        "description": "Option value",
+        "example": "radio option 1"
+      },
+      "visible": {
+        "type": "boolean",
+        "example": true
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Options order, starting from 0",
+        "example": 0
+      },
+      "color": {
+        "type": "string",
+        "description": "Color is returned only ofr mutli_select_list property type options",
+        "nullable": true,
+        "example": "#df17e6"
+      }
+    }
+  },
+  "GetPropertyOption": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "13fe76c9-3fb4-7346-a511-b8dd5b5e7fbe"
+      },
+      "value": {
+        "type": "string",
+        "example": "Option name"
+      },
+      "visible": {
+        "type": "boolean",
+        "example": true
+      },
+      "display_order": {
+        "type": "integer",
+        "example": 1
+      },
+      "color": {
+        "type": "string",
+        "nullable": true,
+        "example": "#fcba03"
+      }
+    }
+  },
+  "PutPropertyOption": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "string",
+        "example": "Option name"
+      },
+      "visible": {
+        "type": "boolean",
+        "example": true
+      },
+      "display_order": {
+        "type": "integer",
+        "example": 1
+      },
+      "color": {
+        "type": "string",
+        "description": "Possible to update only for multi select list options",
+        "nullable": true,
+        "example": "#fcba03"
+      }
+    }
+  },
+  "PostPropertyOption": {
+    "required": [
+      "value"
+    ],
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "string",
+        "example": "Option name"
+      },
+      "visible": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Default is last available number on the list",
+        "example": 1
+      },
+      "color": {
+        "type": "string",
+        "description": "Possible to set only for multi select list options. Default is null or \"default_color\" from Property's \"field_type\" object",
+        "nullable": true,
+        "example": "#fcba03"
+      }
+    }
+  },
+  "PostCustomPropertyGroup": {
+    "required": [
+      "name"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Property group name",
+        "example": "Property group name"
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Order of the group. If not provided, by default group will be added as last on the list",
+        "example": 2
+      },
+      "active": {
+        "type": "boolean",
+        "example": false,
+        "default": true
+      }
+    }
+  },
+  "PutCustomPropertyGroup": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Property group name",
+        "example": "Property group name"
+      },
+      "display_order": {
+        "type": "integer",
+        "description": "Order of the group.",
+        "example": 2
+      },
+      "active": {
+        "type": "boolean",
+        "example": false,
+        "default": true
+      }
+    }
+  }
+}

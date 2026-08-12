@@ -1,0 +1,121 @@
+{
+  "Integrations": {
+    "type": "object",
+    "properties": {
+      "application_key": {
+        "type": "string",
+        "example": "ZIFLOWSDK"
+      },
+      "name": {
+        "type": "string",
+        "example": "Ziflow"
+      },
+      "description": {
+        "type": "string",
+        "example": "Synchronize Proof custom properties with external applications data"
+      },
+      "settings": {
+        "type": "object",
+        "properties": {
+          "integration_properties_enabled": {
+            "type": "string",
+            "example": false,
+            "description": "Returns information if application integration properties are displayed on proof details."
+          }
+        }
+      }
+    }
+  },
+  "IntegrationsList": {
+    "type": "array",
+    "items": {
+      "$ref": "#/Integrations"
+    }
+  },
+  "IntegrationPropertyGroup": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "example": "ASANA_WORKSPACE_ID_PROJECT_ID_TASK_ID"
+      },
+      "name": {
+        "type": "string",
+        "example": "Asana task details"
+      }
+    }
+  },
+  "IntegrationPropertyGroupList": {
+    "type": "array",
+    "items": {
+      "$ref": "#/IntegrationPropertyGroup"
+    }
+  },
+  "IntegrationProperty": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "example": "ASANA_WORKSPACE_ID"
+      },
+      "name": {
+        "type": "string",
+        "example": "Workspace"
+      },
+      "description": {
+        "type": "string",
+        "example": "Asana workspace id"
+      }
+    }
+  },
+  "IntegrationPropertiesList": {
+    "type": "array",
+    "items": {
+      "$ref": "#/IntegrationProperty"
+    }
+  },
+  "IntakeFormsList": {
+    "type": "object",
+    "properties": {
+      "intake_forms": {
+        "type": "array",
+        "items": {
+          "$ref": "#/IntakeForm"
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 3
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  },
+  "IntakeForm": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "01234567-be8f-4ba1-80eb-bf8f56209df0"
+      },
+      "name": {
+        "type": "string",
+        "example": "Example intake form name"
+      },
+      "url": {
+        "type": "string",
+        "example": "https://your_subdomain.ziflow.io/forms/example_form_url"
+      },
+      "active": {
+        "type": "boolean",
+        "example": true
+      }
+    }
+  }
+}

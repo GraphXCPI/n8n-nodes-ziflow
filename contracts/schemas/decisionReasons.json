@@ -1,0 +1,164 @@
+{
+  "GetDecisionReasons": {
+    "type": "object",
+    "properties": {
+      "display_text": {
+        "type": "string",
+        "example": "Decision reasons",
+        "default": "Decision reasons"
+      },
+      "multiple_selection": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "mandatory": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "options": {
+        "type": "array",
+        "example": [
+          {
+            "id": "937a9fc3-db38-484f-ad99-e119ee9292e3",
+            "label": "Wrong branding usage",
+            "text_field_available": false,
+            "order": 1
+          },
+          {
+            "id": "35f9fc7-dg68-48ef-aq22-e1146tg292e7",
+            "label": "Other",
+            "text_field_available": true,
+            "order": 1
+          }
+        ],
+        "items": {
+          "$ref": "#/DecisionReasonsOption"
+        }
+      }
+    }
+  },
+  "PutDecisionReasons": {
+    "type": "object",
+    "properties": {
+      "display_text": {
+        "type": "string",
+        "example": "Decision reasons",
+        "default": "Decision reasons"
+      },
+      "multiple_selection": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "mandatory": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      }
+    }
+  },
+  "DecisionReasonsOption": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Option ID",
+        "example": "35f9fc7-dg68-48ef-aq22-e1146tg292e7"
+      },
+      "label": {
+        "type": "string",
+        "example": "Wrong branding usage",
+        "default": "Reason"
+      },
+      "text_field_available": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "order": {
+        "type": "integer",
+        "example": 0
+      }
+    }
+  },
+  "PostDecisionReasonsOption": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "example": "Wrong branding usage",
+        "default": "Reason"
+      },
+      "text_field_available": {
+        "type": "boolean",
+        "example": true,
+        "default": false
+      },
+      "order": {
+        "type": "integer",
+        "example": 0
+      }
+    }
+  },
+  "DecisionReasonsOptionsMemberObject": {
+    "type": "object",
+    "properties": {
+      "options": {
+        "type": "array",
+        "items": {
+          "$ref": "#/DecisionReasonsOptionMemberObject"
+        }
+      }
+    }
+  },
+  "DecisionReasonsOptionMemberObject": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "35f9fc7-dg68-48ef-aq22-e1146tg292e7"
+      },
+      "additional_text": {
+        "type": "string",
+        "example": "Will accept after the update"
+      },
+      "text_field_available": {
+        "type": "boolean",
+        "example": true
+      },
+      "order": {
+        "type": "integer",
+        "example": 0
+      }
+    }
+  },
+  "DecisionReasonsOptionsReviewersStatus": {
+    "type": "object",
+    "properties": {
+      "options": {
+        "type": "array",
+        "items": {
+          "$ref": "#/DecisionReasonsOptionReviewersStatus"
+        }
+      }
+    }
+  },
+  "DecisionReasonsOptionReviewersStatus": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Option ID",
+        "example": "35f9fc7-dg68-48ef-aq22-e1146tg292e7"
+      },
+      "additional_text": {
+        "type": "string",
+        "description": "When option has attribute \"text_field_available\": true reviewer can provide more details on selected option. Field accepts up to 255 characters limit",
+        "example": "Will accept after the update"
+      }
+    },
+    "description": "Depending on account settings, providing at least one option may be mandatory."
+  }
+}

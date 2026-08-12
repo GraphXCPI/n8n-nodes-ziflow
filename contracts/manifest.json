@@ -1,0 +1,16 @@
+{
+  "source": "https://api-docs.ziflow.com/data/openapi.json",
+  "version": "v1",
+  "sha256": "e2919ecd048b34668d122fbc063f001c755f771f815c26d3224ecaeec835616d",
+  "paths": 64,
+  "operations": 104,
+  "domains": {
+    "proofs": 31,
+    "folders": 8,
+    "comments": 12,
+    "people": 14,
+    "templates": 10,
+    "webhooks": 3,
+    "admin": 26
+  }
+}

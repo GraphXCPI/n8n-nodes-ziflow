@@ -1,0 +1,445 @@
+{
+  "GetChecklistTemplateItems": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "$ref": "#/Name"
+      },
+      "description": {
+        "$ref": "#/Description"
+      },
+      "owner": {
+        "type": "string",
+        "example": "owner@example.com"
+      },
+      "created_at": {
+        "$ref": "./../openapi.json#/components/schemas/date"
+      },
+      "elements": {
+        "$ref": "#/GetItems"
+      }
+    }
+  },
+  "GetChecklistTemplateSections": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "$ref": "#/Name"
+      },
+      "description": {
+        "$ref": "#/Description"
+      },
+      "owner": {
+        "type": "string",
+        "example": "owner@example.com"
+      },
+      "created_at": {
+        "$ref": "./../openapi.json#/components/schemas/date"
+      },
+      "elements": {
+        "$ref": "#/GetSections"
+      }
+    }
+  },
+  "PostChecklistItems": {
+    "allOf": [
+      {
+        "$ref": "#/Checklist"
+      },
+      {
+        "type": "object",
+        "required": [
+          "elements"
+        ],
+        "properties": {
+          "elements": {
+            "$ref": "#/Items"
+          }
+        }
+      }
+    ]
+  },
+  "PostChecklistSections": {
+    "allOf": [
+      {
+        "$ref": "#/Checklist"
+      },
+      {
+        "type": "object",
+        "required": [
+          "elements"
+        ],
+        "properties": {
+          "elements": {
+            "$ref": "#/Sections"
+          }
+        }
+      }
+    ]
+  },
+  "PutChecklistItems": {
+    "allOf": [
+      {
+        "$ref": "#/PutChecklist"
+      },
+      {
+        "type": "object",
+        "required": [
+          "elements"
+        ],
+        "properties": {
+          "elements": {
+            "$ref": "#/PutItems"
+          }
+        }
+      }
+    ]
+  },
+  "PutChecklistSections": {
+    "allOf": [
+      {
+        "$ref": "#/PutChecklist"
+      },
+      {
+        "type": "object",
+        "required": [
+          "elements"
+        ],
+        "properties": {
+          "elements": {
+            "$ref": "#/PutSections"
+          }
+        }
+      }
+    ]
+  },
+  "GetSections": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetSection"
+        }
+      }
+    }
+  },
+  "Sections": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Section"
+        }
+      }
+    }
+  },
+  "PutSections": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PutSection"
+        }
+      }
+    }
+  },
+  "GetItems": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetItem"
+        }
+      }
+    }
+  },
+  "Items": {
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Item"
+        }
+      }
+    }
+  },
+  "PutItems": {
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PutItem"
+        }
+      }
+    }
+  },
+  "GetItem": {
+    "allOf": [
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "./../openapi.json#/components/schemas/id"
+          }
+        }
+      },
+      {
+        "$ref": "#/Item"
+      }
+    ]
+  },
+  "GetSection": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "example": "Section name"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/GetItem"
+        }
+      }
+    }
+  },
+  "Section": {
+    "type": "object",
+    "required": [
+      "items",
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "Section name"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/Item"
+        }
+      }
+    }
+  },
+  "PutSection": {
+    "type": "object",
+    "required": [
+      "items",
+      "name"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "example": "Section name"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/PutItem"
+        }
+      }
+    }
+  },
+  "Item": {
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "example": "First item"
+      },
+      "description": {
+        "type": "string",
+        "description": "Item description that can be formatted using markdown syntax.",
+        "example": "## Markdown formatted item description\n"
+      },
+      "item_type": {
+        "type": "string",
+        "enum": [
+          "PASS_FAIL",
+          "BASIC"
+        ],
+        "example": "BASIC",
+        "default": "PASS_FAIL"
+      }
+    }
+  },
+  "PutItem": {
+    "type": "object",
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "./../openapi.json#/components/schemas/id"
+      },
+      "name": {
+        "type": "string",
+        "example": "First item"
+      },
+      "description": {
+        "type": "string",
+        "description": "Item description that can be formatted using markdown syntax.",
+        "example": "## Markdown formatted item description\n"
+      },
+      "item_type": {
+        "type": "string",
+        "enum": [
+          "PASS_FAIL",
+          "BASIC"
+        ],
+        "example": "BASIC",
+        "default": "PASS_FAIL"
+      }
+    }
+  },
+  "Checklist": {
+    "required": [
+      "name"
+    ],
+    "type": "object",
+    "properties": {
+      "name": {
+        "$ref": "#/Name"
+      },
+      "description": {
+        "$ref": "#/Description"
+      },
+      "active": {
+        "$ref": "#/Active"
+      }
+    }
+  },
+  "PutChecklist": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "$ref": "#/Name"
+      },
+      "description": {
+        "$ref": "#/Description"
+      },
+      "active": {
+        "$ref": "#/Active"
+      }
+    }
+  },
+  "Name": {
+    "type": "string",
+    "example": "Checklist name"
+  },
+  "Description": {
+    "type": "string",
+    "description": "Checklist description that can be formatted using markdown syntax.",
+    "example": "## Markdown formatted checklist\n\nWelcome to the **Project Launch Checklist**!"
+  },
+  "Active": {
+    "type": "boolean",
+    "default": true,
+    "example": true
+  },
+  "ChecklistTemplatesList": {
+    "type": "object",
+    "properties": {
+      "checklist_templates": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "$ref": "#/GetChecklistTemplateSections"
+            },
+            {
+              "$ref": "#/GetChecklistTemplateItems"
+            }
+          ]
+        }
+      },
+      "count": {
+        "type": "integer",
+        "example": 1,
+        "default": 50
+      },
+      "page": {
+        "type": "integer",
+        "example": 1,
+        "default": 1
+      },
+      "has_more": {
+        "type": "boolean",
+        "example": false
+      }
+    },
+    "example": {
+      "checklist_templates": [
+        {
+          "name": "Checklist template name",
+          "description": "## Markdown formatted checklist template\n\nWelcome to the **Project Launch Checklist**!",
+          "owner": "name@example.com",
+          "created_at": "2024-01-01T12:00:00Z",
+          "elements": {
+            "sections": [
+              {
+                "id": "123e4567-e89b-12d3-a456-426614174000",
+                "name": "Section name",
+                "items": [
+                  {
+                    "id": "123e4567-e89b-12d3-a456-426614174001",
+                    "name": "First item",
+                    "description": "## Markdown formatted item description\n",
+                    "item_type": "BASIC"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Checklist template name",
+          "description": "## Markdown formatted checklist template\n\nWelcome to the **Project Launch Checklist**!",
+          "owner": "name@example.com",
+          "created_at": "2024-01-01T12:00:00Z",
+          "elements": {
+            "items": [
+              {
+                "id": "123e4567-e89b-12d3-a456-426614174001",
+                "name": "First item",
+                "description": "## Markdown formatted item description\n",
+                "item_type": "BASIC"
+              },
+              {
+                "id": "123e4567-e89b-12d3-a456-426614174002",
+                "name": "Second item",
+                "description": "## Markdown formatted item description\n",
+                "item_type": "PASS_FAIL"
+              }
+            ]
+          }
+        }
+      ],
+      "count": 2,
+      "page": 1,
+      "has_more": false
+    }
+  }
+}
