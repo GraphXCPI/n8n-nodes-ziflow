@@ -155,6 +155,19 @@ async function testLegacyJsonExecution() {
 	assert.strictEqual(legacy.requests[0].url, 'https://api.example.invalid/v1/proofs/legacy-0');
 	assert.deepStrictEqual(legacy.requests[0].qs, { include: 'stages' });
 	assert.strictEqual(legacy.requests[1].url, 'https://api.example.invalid/v1/proofs/legacy-1');
+
+	const legacyGetBody = createContext({
+		operation: 'getProofsId',
+		pathParametersJson: '{"id":"legacy-body"}',
+		queryParametersJson: '{}',
+		bodyJson: '{"compatibility":true}',
+	});
+	await new ZiFlowProofs().execute.call(legacyGetBody.context);
+	assert.deepStrictEqual(
+		legacyGetBody.requests[0].body,
+		{ compatibility: true },
+		'Legacy JSON bodies must remain attached even when the documented operation has no body',
+	);
 }
 
 async function main() {

@@ -250,6 +250,7 @@ function buildNativeProperties(endpoints: readonly ZiFlowEndpointDefinition[]): 
 			name: 'bodyFields',
 			type: 'fixedCollection',
 			default: {},
+			...(endpoint.bodyRequired ? { required: true } : {}),
 			placeholder: 'Add Body Fields',
 			typeOptions: { multipleValues: false },
 			options: [{ name: 'values', displayName: 'Fields', values: bodyValues }],
@@ -447,6 +448,7 @@ export async function executeZiFlowDomainOperation(
 			}
 
 			let body: JsonValue = {};
+			let shouldSendBody = endpoint.hasBody;
 			if (endpoint.hasBody) {
 				if (bodyMode(context) === 'json') {
 					body = parseJsonValue(context.getNodeParameter('bodyJson', itemIndex, '{}'), 'Request Body');
@@ -461,6 +463,13 @@ export async function executeZiFlowDomainOperation(
 						endpoint.bodySchema,
 					) as JsonValue;
 				}
+			} else if (bodyMode(context) === 'json' && hasOwnParameter(context, 'bodyJson')) {
+				body = parseJsonValue(context.getNodeParameter('bodyJson', itemIndex, '{}'), 'Request Body');
+				shouldSendBody = Array.isArray(body)
+					? body.length > 0
+					: typeof body === 'object' && body !== null
+						? Object.keys(body).length > 0
+						: body !== '' && body !== null;
 			}
 
 			const requestOptions: IHttpRequestOptions = {
@@ -470,7 +479,7 @@ export async function executeZiFlowDomainOperation(
 				json: true,
 			};
 			if (Object.keys(queryParameters).length > 0) requestOptions.qs = queryParameters;
-			if (endpoint.hasBody) requestOptions.body = body;
+			if (shouldSendBody) requestOptions.body = body;
 
 			const responseData = await context.helpers.httpRequestWithAuthentication.call(
 				context,
